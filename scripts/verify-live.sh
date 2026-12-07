@@ -72,10 +72,13 @@ else fail "old hashed asset URL does not serve the current CSS (.htaccess rewrit
 # 5) http:// and www. must send visitors to https://<site>/ (canonical address)
 host="${SITE#https://}"
 if [ "$SITE" != "$host" ]; then
-  for from in "http://$host/about/" "http://www.$host/about/" "https://www.$host/about/"; do
-    loc=$(curl -sS -o /dev/null --max-time 20 -A "$UA" -w '%{http_code} %{redirect_url}' "$from" 2>/dev/null || true)
-    if [ "$loc" = "301 $SITE/about/" ]; then pass "$from redirects to $SITE/about/"
-    else fail "$from should 301-redirect to $SITE/about/ but got: ${loc:-no response} (check .htaccess / cPanel Redirects)"; fi
+  # Home page included: it's the address people type, and the one most likely cached by NGINX
+  for p in "/" "/about/"; do
+    for from in "http://$host$p" "http://www.$host$p" "https://www.$host$p"; do
+      loc=$(curl -sS -o /dev/null --max-time 20 -A "$UA" -w '%{http_code} %{redirect_url}' "$from" 2>/dev/null || true)
+      if [ "$loc" = "301 $SITE$p" ]; then pass "$from redirects to $SITE$p"
+      else fail "$from should 301-redirect to $SITE$p but got: ${loc:-no response} (check .htaccess, cPanel Redirects, or clear cPanel NGINX cache)"; fi
+    done
   done
 fi
 
