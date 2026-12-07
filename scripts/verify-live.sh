@@ -69,6 +69,16 @@ fetch "$SITE/assets/site-old$(date +%s)$RANDOM.css" "$TMP/old.css" >/dev/null
 if cmp -s "$TMP/old.css" "dist/assets/site.css"; then pass "old hashed asset names are served the current CSS"
 else fail "old hashed asset URL does not serve the current CSS (.htaccess rewrite not working)"; fi
 
+# 5) http:// and www. must send visitors to https://<site>/ (canonical address)
+host="${SITE#https://}"
+if [ "$SITE" != "$host" ]; then
+  for from in "http://$host/about/" "http://www.$host/about/" "https://www.$host/about/"; do
+    loc=$(curl -sS -o /dev/null --max-time 20 -A "$UA" -w '%{http_code} %{redirect_url}' "$from" 2>/dev/null || true)
+    if [ "$loc" = "301 $SITE/about/" ]; then pass "$from redirects to $SITE/about/"
+    else fail "$from should 301-redirect to $SITE/about/ but got: ${loc:-no response} (check .htaccess / cPanel Redirects)"; fi
+  done
+fi
+
 rm -rf "$TMP"
 if [ "$FAILS" -gt 0 ]; then
   echo "**$FAILS problem(s) found. See the ❌ lines above.**" >> "$SUMMARY"
