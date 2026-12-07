@@ -11,6 +11,9 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 # One canonical address: https://windowdude.com
+# !! cPanel's "Redirects" page lists these two rules as redirects. Do NOT delete
+# !! them there: that removes them from this live file (happened 2026-12-07).
+# !! The deploy check fails if http:// or www. stop redirecting.
 # - www.windowdude.com (http or https) -> https://windowdude.com
 # - http://windowdude.com -> https://windowdude.com
 # Skips /.well-known/ so AutoSSL can renew the certificate over plain http.
