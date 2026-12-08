@@ -230,7 +230,8 @@ function mount() {
     a.href = `mailto:${SITE.email}`;
   });
 
-  // Sticky "Text Us / Free Quote" bar on phones
+  // Sticky "Text Us / Free Quote" bar on phones (not on private tool pages)
+  if (!('private' in document.body.dataset)) {
   const bar = document.createElement('div');
   bar.className = 'action-bar';
   bar.innerHTML = `
@@ -238,6 +239,7 @@ function mount() {
     <a class="btn btn--cta" href="${SITE.quoteHref}" data-quote>Free Quote</a>`;
   document.body.appendChild(bar);
   document.body.classList.add('has-action-bar');
+  }
 
   // Mobile menu toggle
   const toggle = header.querySelector('.nav-toggle');
