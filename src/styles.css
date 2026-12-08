@@ -292,6 +292,28 @@ h2.eyebrow { font-size: 0.85rem; line-height: 1.4; font-weight: 700; letter-spac
 }
 .citybar a:hover { color: var(--white); text-decoration: underline; }
 
+/* Private quote tool */
+.quote-tool { max-width: 720px; }
+.qt-note { color: var(--muted); }
+.qt-grid { display: grid; gap: 0.9rem; grid-template-columns: 1fr; margin-bottom: 1.25rem; }
+@media (min-width: 640px) { .qt-grid { grid-template-columns: 1fr 1fr; } .qt-wide { grid-column: 1 / -1; } }
+.quote-tool label { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; }
+.quote-tool input[type=text], .quote-tool input[type=tel], .quote-tool input[type=number], .quote-tool textarea {
+  font: inherit; font-size: 1.05rem; padding: 0.7rem 0.85rem; min-height: var(--tap);
+  border: 1.5px solid #c8d6da; border-radius: 10px; background: var(--white); width: 100%;
+}
+.quote-tool fieldset { border: 1.5px solid #c8d6da; border-radius: 12px; padding: 0.75rem 1rem 1rem; margin: 0 0 1.5rem; }
+.quote-tool legend { font-weight: 700; padding: 0 0.4rem; }
+.quote-tool .check { flex-direction: row; align-items: center; gap: 0.6rem; min-height: var(--tap); font-weight: 500; }
+.quote-tool .check input { width: 22px; height: 22px; }
+.quote-tool .check small, .qt-lines small { color: var(--muted); font-weight: 400; }
+.qt-lines { list-style: none; padding: 0; margin: 0 0 1rem; }
+.qt-lines li { display: grid; grid-template-columns: 1fr auto; padding: 0.45rem 0; border-bottom: 1px solid #e4ecee; }
+.qt-lines li small { grid-column: 1 / -1; }
+.qt-total { font-size: 1.4rem; margin: 0 0 1.25rem; }
+.qt-total strong { color: var(--ocean-deep); }
+.qt-result textarea { resize: vertical; margin-top: 0.35rem; }
+
 /* Trusted pros */
 .services-more { margin: 1.75rem 0 0; font-size: 1.05rem; color: var(--muted); }
 .services-more a { font-weight: 700; }

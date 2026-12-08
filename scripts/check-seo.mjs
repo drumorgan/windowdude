@@ -27,12 +27,13 @@ for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const path = urlPath(file);
   const is404 = path === '/404.html';
+  const isPrivate = is404 || path === '/quote-tool/';
   const where = is404 ? '404 page' : path;
   const before = errors.length;
 
   if (html.includes('<!--vegas-')) bad(`${where}: leftover Las Vegas switch marker`);
   const robots = meta(html, 'robots') || '';
-  if (is404) {
+  if (isPrivate) {
     if (!robots.includes('noindex')) bad(`${where}: should be noindex`);
   } else {
     indexable.push(path);

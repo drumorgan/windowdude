@@ -12,7 +12,7 @@ const versionAssets = {
   name: 'version-assets',
   transformIndexHtml: {
     order: 'post',
-    handler: (html) => html.replace(/(\/assets\/site\.(?:css|js))(?=")/g, `$1?v=${BUILD_ID}`),
+    handler: (html) => html.replace(/(\/assets\/[\w-]+\.(?:css|js))(?=")/g, `$1?v=${BUILD_ID}`),
   },
 };
 
@@ -49,7 +49,7 @@ const sitemap = {
   closeBundle() {
     const today = new Date().toISOString().slice(0, 10);
     const urls = Object.keys(PAGES)
-      .filter((p) => p !== '404.html')
+      .filter((p) => !PRIVATE_PAGES.includes(p))
       .map((p) => `${SITE_URL}/${p.replace(/index\.html$/, '')}`)
       .map((loc) => `  <url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`)
       .join('\n');
@@ -63,6 +63,8 @@ const sitemap = {
 // Vite only builds /index.html by default — every page must be listed here.
 // When you add a page: create /<folder>/index.html, then add a line below.
 // (The sitemap and the SEO check pick it up automatically.)
+// Pages kept out of the sitemap and search (the SEO check requires noindex on them)
+const PRIVATE_PAGES = ['404.html', 'quote-tool/index.html'];
 const PAGES = {
   'index.html': 'home',
   'about/index.html': 'about',
@@ -70,6 +72,7 @@ const PAGES = {
   'trusted-pros/index.html': 'trustedPros',
   'privacy-policy/index.html': 'privacyPolicy',
   '404.html': 'notFound',
+  'quote-tool/index.html': 'quoteTool', // private: noindex, not in sitemap
 };
 
 export default defineConfig({
