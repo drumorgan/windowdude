@@ -27,13 +27,24 @@
         "@id": "https://windowdude.com/las-vegas/#business",
         "name": "Window Dude Las Vegas",
         "url": "https://windowdude.com/las-vegas/",
-        "telephone": "+1-818-584-1969",
+        "telephone": "%VEGAS_PHONE_LD%",
         "email": "info@windowdude.com",
         "image": "https://windowdude.com/images/glass-wall-pool.jpg",
         "logo": "https://windowdude.com/images/logo.png",
         "description": "Window cleaning, solar panel cleaning and power washing in Las Vegas, Henderson and Summerlin<!--vegas-soon-->, starting January 2027. Booking now<!--/vegas-soon-->.",
         "address": { "@type": "PostalAddress", "addressLocality": "Las Vegas", "addressRegion": "NV", "addressCountry": "US" },
-        "parentOrganization": { "@id": "https://windowdude.com/#business", "@type": "HomeAndConstructionBusiness", "name": "Window Dude", "url": "https://windowdude.com/" },
+        "openingHoursSpecification": [
+          { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "07:00", "closes": "17:00" }
+        ],
+        "sameAs": "%VEGAS_SAME_AS%",
+        "parentOrganization": {
+          "@id": "https://windowdude.com/#business",
+          "@type": "HomeAndConstructionBusiness",
+          "name": "Window Dude",
+          "url": "https://windowdude.com/",
+          "foundingDate": "2010",
+          "founder": { "@type": "Person", "name": "Dru Morgan", "url": "https://windowdude.com/about/" }
+        },
         "areaServed": [
           { "@type": "City", "name": "Las Vegas, NV" },
           { "@type": "City", "name": "Henderson, NV" },
@@ -64,10 +75,11 @@
             <p class="hero-lead"><!--vegas-soon-->Get your free quote now and lock in a spot on our first weeks in town. <!--/vegas-soon-->One of our most experienced crews <!--vegas-soon-->is moving<!--/vegas-soon--><!--vegas-open-->has moved<!--/vegas-open--> from Los Angeles to Las Vegas, bringing the same full-service window cleaning we've done in Southern California since 2010.</p>
             <div class="hero-actions">
               <a class="btn btn--cta btn--lg" href="https://www.thecustomerfactor.com/new/bid.php?id=d2luZG93ZHVkZQ==" data-quote><!--vegas-soon-->Book an Early Quote<!--/vegas-soon--><!--vegas-open-->Get a Free Quote<!--/vegas-open--></a>
-              <a class="btn btn--ghost btn--lg" href="sms:+18185841969" data-phone="sms">Text (818) 584-1969</a>
+              <a class="btn btn--ghost btn--lg" href="sms:%VEGAS_PHONE_TEL%" data-phone="sms">Text %VEGAS_PHONE%</a>
             </div>
             <ul class="trust">
               <li>Since 2010</li>
+              <!--if:nvBusinessLicense--><li>Nevada licensed</li><!--/if:nvBusinessLicense-->
               <li>Fully insured</li>
               <li>5.0★ on Google</li>
               <li>4.8★ on Yelp</li>
@@ -132,6 +144,11 @@
               <p>Free quotes online or by text, appointment reminders by text, and your receipt by text.</p>
             </div>
           </div>
+          <div class="people">
+            <p>Window Dude is owned by <a href="/about/">Dru Morgan</a>, who started the company with a squeegee and good walking shoes in 2010 and still sets the standard every crew works to.</p>
+            <!--if:crewLead--><p>Your Las Vegas crew is led by <strong>%VEGAS_CREW_LEAD%</strong><!--if:crewLeadYears-->, with Window Dude for %VEGAS_CREW_YEARS% years<!--/if:crewLeadYears-->. Same training and the same checklist as every Window Dude crew.</p><!--/if:crewLead-->
+            <!--if:nvBusinessLicense--><p class="credentials">Licensed in Nevada and fully insured · State business license #%VEGAS_NV_LICENSE%<!--if:clarkCountyLicense--> · Local business license #%VEGAS_CLARK_LICENSE%<!--/if:clarkCountyLicense--></p><!--/if:nvBusinessLicense-->
+          </div>
         </div>
       </section>
 
@@ -191,7 +208,7 @@
       </section>
 
       <!-- ============ FAQ ============ -->
-      <section class="section section--foam" id="faq">
+      <section class="section section--foam" id="faq" data-faq-schema>
         <div class="container prose faq">
           <h2 class="eyebrow">Las Vegas window cleaning FAQ</h2>
           <p class="section-title">Window Dude in Las Vegas.</p>
@@ -209,11 +226,31 @@
           </details>
           <details>
             <summary>How much does window cleaning cost?</summary>
-            <p>Every home is different, so we quote each one. Use the free quote form or text us at (818) 584-1969 and we'll get back to you quickly.</p>
+            <p>Every home is different, so we quote each one. Use the free quote form or text us at %VEGAS_PHONE% and we'll get back to you quickly.</p>
           </details>
           <details>
             <summary>How often should windows be cleaned in the desert?</summary>
             <p>We usually recommend twice a year. With desert dust and wind, many homes, and especially solar panels, benefit from more frequent visits.</p>
+          </details>
+          <details>
+            <summary>Can you remove hard water spots from sprinklers?</summary>
+            <p>Often, yes. Las Vegas tap water is very hard, so sprinkler overspray leaves white mineral spots that a normal wash won't take off. The sooner they're treated, the better, because spots left for years can etch into the glass for good. Mention them when you request a quote, and text us a photo if you can, so we can tell you what to expect before we arrive.</p>
+          </details>
+          <details>
+            <summary>How often should solar panels be cleaned in Las Vegas?</summary>
+            <p>Dust settles on panels quickly here, and there's very little rain to wash it off. Twice a year is a good baseline, plus a cleaning after a big wind or dust storm. Your solar app is the best guide: if production drops on clear, sunny days, your panels are probably due.</p>
+          </details>
+          <details>
+            <summary>Do you clean screens and tracks too?</summary>
+            <p>Yes, on every window cleaning. We take the screens out and wash them, clear the dust and grit out of the tracks, and wipe down the sills. In the desert the tracks fill up fast, so this is a big part of the job.</p>
+          </details>
+          <details>
+            <summary>Do you serve Henderson, Summerlin and North Las Vegas?</summary>
+            <p>Yes. We cover Las Vegas, Henderson, Summerlin, North Las Vegas, Green Valley, Spring Valley, Enterprise, Paradise and Boulder City. If you're somewhere else in the valley, text us and we'll let you know.</p>
+          </details>
+          <details>
+            <summary>Are you licensed and insured in Nevada?</summary>
+            <p>We're fully insured<!--if:nvBusinessLicense-->, and licensed in Nevada under state business license #%VEGAS_NV_LICENSE%<!--if:clarkCountyLicense--> and local business license #%VEGAS_CLARK_LICENSE%<!--/if:clarkCountyLicense--><!--/if:nvBusinessLicense-->. Window Dude has been in business since 2010.</p>
           </details>
         </div>
       </section>
@@ -225,7 +262,7 @@
           <p><!--vegas-soon-->Starting January 2027 in Las Vegas, Henderson and Summerlin.<!--/vegas-soon--><!--vegas-open-->Now serving Las Vegas, Henderson and Summerlin.<!--/vegas-open--></p>
           <div class="hero-actions">
             <a class="btn btn--cta btn--lg" href="https://www.thecustomerfactor.com/new/bid.php?id=d2luZG93ZHVkZQ==" data-quote><!--vegas-soon-->Book an Early Quote<!--/vegas-soon--><!--vegas-open-->Get a Free Quote<!--/vegas-open--></a>
-            <a class="btn btn--light btn--lg" href="sms:+18185841969" data-phone="sms">Text (818) 584-1969</a>
+            <a class="btn btn--light btn--lg" href="sms:%VEGAS_PHONE_TEL%" data-phone="sms">Text %VEGAS_PHONE%</a>
           </div>
         </div>
       </section>
