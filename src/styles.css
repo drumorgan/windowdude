@@ -337,6 +337,12 @@ h2.eyebrow { font-size: 0.85rem; line-height: 1.4; font-weight: 700; letter-spac
 }
 .section--deep .step p { color: rgba(255, 255, 255, 0.8); }
 
+/* Owner / crew / license lines under a section (Las Vegas "Why" section) */
+.people { max-width: 44rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+.people p { margin: 0 0 0.75rem; }
+.section--deep .people a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.people .credentials { font-size: 0.95rem; opacity: 0.85; }
+
 /* Split: image + text */
 .split { display: grid; gap: 2rem; align-items: center; }
 .split img { border-radius: var(--radius); box-shadow: var(--shadow); width: 100%; }

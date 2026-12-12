@@ -48,6 +48,10 @@ const CITIES = {
   },
   vegas: {
     home: '/las-vegas/',
+    // Set in vite.config.js (VEGAS.phone); it's the LA number until the 702 line is filled in
+    phone: __VEGAS_PHONE__.display,
+    phoneHref: `tel:${__VEGAS_PHONE__.tel}`,
+    smsHref: `sms:${__VEGAS_PHONE__.tel}`,
     serviceArea: __VEGAS_OPEN__
       ? 'Serving Las Vegas, Henderson, Summerlin & the valley · Window Dude since 2010'
       : 'Las Vegas, Henderson, Summerlin & the valley · Booking now, service starts January 2027',
@@ -93,6 +97,12 @@ function currentCity() {
 }
 const CITY = currentCity();
 const C = CITIES[CITY];
+// Phone for this city (Vegas has its own once set; everything else uses SITE)
+const PHONE = {
+  phone: C.phone || SITE.phone,
+  phoneHref: C.phoneHref || SITE.phoneHref,
+  smsHref: C.smsHref || SITE.smsHref,
+};
 
 // Social links shown in the footer.
 // An entry with an empty url is hidden, so there are never broken links.
@@ -192,7 +202,7 @@ function footerHTML() {
         <p>${C.serviceArea}</p>
       </div>
       <div>
-        <p><a href="${SITE.phoneHref}">${SITE.phone}</a></p>
+        <p><a href="${PHONE.phoneHref}">${PHONE.phone}</a></p>
         <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
         <p>${SITE.hours}</p>
       </div>
@@ -226,9 +236,12 @@ function mount() {
     </div>`;
   header.before(cityBar);
 
-  // Point any [data-phone] / [data-email] links at SITE (link text is left as written)
+  // Point any [data-phone] links at this city's number, and [data-email] at SITE.
+  // Link text is left as written, except [data-phone-text] links, whose text is
+  // set to the number (so shared pages like About show the right city's number).
   document.querySelectorAll('[data-phone]').forEach((a) => {
-    a.href = a.dataset.phone === 'sms' ? SITE.smsHref : SITE.phoneHref;
+    a.href = a.dataset.phone === 'sms' ? PHONE.smsHref : PHONE.phoneHref;
+    if ('phoneText' in a.dataset) a.textContent = `${a.dataset.phoneText} ${PHONE.phone}`.trim();
   });
   document.querySelectorAll('[data-email]').forEach((a) => {
     a.href = `mailto:${SITE.email}`;
@@ -239,7 +252,7 @@ function mount() {
   const bar = document.createElement('div');
   bar.className = 'action-bar';
   bar.innerHTML = `
-    <a class="btn btn--ghost" href="${SITE.smsHref}">Text Us</a>
+    <a class="btn btn--ghost" href="${PHONE.smsHref}">Text Us</a>
     <a class="btn btn--cta" href="${SITE.quoteHref}" data-quote>Free Quote</a>`;
   document.body.appendChild(bar);
   document.body.classList.add('has-action-bar');

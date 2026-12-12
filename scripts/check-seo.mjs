@@ -32,6 +32,9 @@ for (const file of pages) {
   const before = errors.length;
 
   if (html.includes('<!--vegas-')) bad(`${where}: leftover Las Vegas switch marker`);
+  if (/<!--\/?if:/.test(html)) bad(`${where}: leftover <!--if:…--> marker (check its spelling and closing tag)`);
+  const token = html.match(/%VEGAS_[A-Z_]+%/);
+  if (token) bad(`${where}: ${token[0]} wasn't filled in (add it to VEGAS_TOKENS in vite.config.js)`);
   const robots = meta(html, 'robots') || '';
   if (isPrivate) {
     if (!robots.includes('noindex')) bad(`${where}: should be noindex`);
