@@ -90,6 +90,10 @@ export default defineConfig(async ({ command }) => {
       new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
     ),
     __VEGAS_OPEN__: JSON.stringify(VEGAS_OPEN),
+    // Italia route map: Google Maps key + Map ID from GitHub (Settings → Secrets
+    // and variables → Actions). Empty = the free Leaflet map is used instead.
+    __GMAPS_KEY__: JSON.stringify(process.env.GOOGLE_MAPS_KEY || ''),
+    __GMAPS_MAP_ID__: JSON.stringify(process.env.GOOGLE_MAPS_MAP_ID || ''),
   },
   build: {
     rollupOptions: {

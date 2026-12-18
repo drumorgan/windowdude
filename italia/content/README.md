@@ -105,6 +105,23 @@ The email address and limits are at the top of `public/italia/api/submit.php`.
 
 ## Map
 
-Leaflet with free CARTO "Voyager" tiles (OpenStreetMap data). No API key. The
-attribution in the map corner is required; don't remove it. CARTO's free basemaps are
-fine for a personal site's traffic.
+The route map uses **Google Maps** when a key is set, otherwise the free Leaflet /
+OpenStreetMap map. If Google fails or rejects the key, the page shows a notice and
+switches to the free map automatically.
+
+The key is **not** in this repo. It comes from GitHub at build time:
+- **Secret** `GOOGLE_MAPS_KEY`: GitHub → Settings → Secrets and variables → Actions → *Secrets* → New repository secret
+- **Variable** `GOOGLE_MAPS_MAP_ID`: same page → *Variables* tab → New repository variable
+
+After adding or changing either, re-run the deploy: Actions → Deploy to InMotion → Run workflow.
+
+Google Cloud setup (console.cloud.google.com, one-time):
+1. Create a project (e.g. "Giro Vagabondo") and link a billing account.
+2. APIs & Services → Library → enable **Maps JavaScript API**.
+3. Credentials → Create credentials → API key. Edit it:
+   - Application restrictions → **Websites**: `https://windowdude.com/*`
+   - API restrictions → Restrict key → **Maps JavaScript API** only
+4. Google Maps Platform → **Map Management** → Create Map ID → type **JavaScript**, **Vector**. Copy the ID.
+   (Optional: Map Styles lets you restyle colors; attach the style to this Map ID.)
+5. Recommended: Maps JavaScript API → **Quotas** → "Map loads per day" = 300, so usage
+   stays inside the free 10,000 loads a month.

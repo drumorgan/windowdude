@@ -126,16 +126,41 @@ function initProgress() {
 // ---------------------------------------------------------------------------
 // Maps (Leaflet loads only when a map scrolls near the screen)
 // ---------------------------------------------------------------------------
+// Google Maps when a key was set at build time (GitHub secret GOOGLE_MAPS_KEY),
+// otherwise, or if Google fails or rejects the key, the free Leaflet map.
+/* global __GMAPS_KEY__, __GMAPS_MAP_ID__ */
+const GMAPS_KEY = typeof __GMAPS_KEY__ === 'string' ? __GMAPS_KEY__ : '';
+const GMAPS_MAP_ID = typeof __GMAPS_MAP_ID__ === 'string' ? __GMAPS_MAP_ID__ : '';
+let googleFailed = false;
+
+function loadLeaflet(el, route) {
+  return import('./map.js').then((m) => m.createMap(el, route, { mode: el.dataset.map, lang }));
+}
+
 function initMaps() {
   const els = $$('[data-map]');
   if (!els.length) return;
   const route = readJSON('route-data') || [];
-  const load = (el) => import('./map.js')
-    .then((m) => m.createMap(el, route, { mode: el.dataset.map, lang, onError: reportError }))
-    .catch((e) => {
-      el.innerHTML = `<p class="g-map-loading">${lang() === 'it' ? 'Mappa non disponibile.' : 'Map unavailable.'}</p>`;
-      reportError('Map failed to load', e);
-    });
+  const unavailable = (el, e) => {
+    el.innerHTML = `<p class="g-map-loading">${lang() === 'it' ? 'Mappa non disponibile.' : 'Map unavailable.'}</p>`;
+    reportError('Map failed to load', e);
+  };
+  const fallBack = (el, e) => {
+    googleFailed = true;
+    showToast(`Google Maps: ${e.message}. Showing the backup map.`, 'error', 12000);
+    el.innerHTML = '';
+    el.classList.remove('g-map--link');
+    loadLeaflet(el, route).catch((e2) => unavailable(el, e2));
+  };
+  const load = (el) => {
+    if (!GMAPS_KEY || googleFailed) return loadLeaflet(el, route).catch((e) => unavailable(el, e));
+    return import('./gmap.js')
+      .then((m) => m.createMap(el, route, {
+        mode: el.dataset.map, lang, key: GMAPS_KEY, mapId: GMAPS_MAP_ID,
+        onAuthFail: (e) => els.forEach((x) => fallBack(x, e)),
+      }))
+      .catch((e) => fallBack(el, e));
+  };
   if (!('IntersectionObserver' in window)) { els.forEach(load); return; }
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { io.unobserve(e.target); load(e.target); }
