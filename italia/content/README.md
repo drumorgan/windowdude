@@ -43,7 +43,7 @@ Matera with these 3 photos"* or *"mark Gargano as visited"*.
   "status": "planned",                  // planned | confirmed | visited | skipped
   "published": true,                    // false = hidden from the website
   "points": [[40.6664, 16.6043]],       // [lat, lng]; first = map pin, more = route shape
-  "description": { "en": "…", "it": "…" },
+  "description": { "en": "…", "it": "…" },   // links allowed: [Pasta site](https://example.com)
   "explore": { "en": ["…"], "it": ["…"] },
   "photo": "matera-sassi.jpg",          // a file in photos/, or ""
   "photoAlt": { "en": "The Sassi at dusk", "it": "I Sassi al tramonto" },

@@ -350,7 +350,7 @@ ${body}
           <div class="g-stop-meta"><span class="g-stop-num">${s.n}</span>${statusBadge(s.status)}</div>
           <h3>${tx(s.title)}</h3>
           <p class="g-stop-when">${dateRange(s)} · ${esc(s.region)}</p>
-          ${tx(s.description, 'p')}
+          ${(() => { const d = L(s.description); return t(md.parseInline(esc(d.en)), md.parseInline(esc(d.it)), 'p'); })()}
           ${ex.en ? `<div class="g-stop-explore"><h4>${t('Things I might explore', 'Cosa potrei scoprire')}</h4>${t(`<ul><li>${ex.en}</li></ul>`, `<ul><li>${ex.it}</li></ul>`, 'div')}</div>` : ''}
           ${meet.length ? `<div class="g-stop-meet"><h4>${t("Who I'll see", 'Chi incontrerò')}</h4><ul>${meet.map((m) => `<li><span class="g-meet-type">${tx(MEETUPS[m.type] || MEETUPS.meet)}</span> ${tx(m.note)}</li>`).join('')}</ul></div>` : ''}
           ${sugg.length ? `<div class="g-stop-sugg"><h4>${t('Suggested by friends', 'Consigliati dagli amici')}</h4><ul>${sugg.map((x) => `<li><strong>${/^https:\/\//.test(x.link || '') ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</strong>${x.note ? ` — ${tx(x.note)}` : ''}${x.by ? ` <span class="g-muted">(${esc(x.by)})</span>` : ''}</li>`).join('')}</ul></div>` : ''}
