@@ -80,6 +80,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
+    # InMotion's NGINX cache ignores Cache-Control but honors this NGINX-specific
+    # header: 0 = don't cache pages, so visitors on plain links get the new deploy
+    Header set X-Accel-Expires "0"
   </FilesMatch>
   # Build assets keep stable names: browsers may cache but must check for updates (cheap 304)
   <If "%{REQUEST_URI} =~ m#^/assets/#">
