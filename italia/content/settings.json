@@ -1,0 +1,47 @@
+{
+  "_help": "Site-wide settings for windowdude.com/italia/. See italia/content/README.md. After you save, the site rebuilds and goes live in about 2 minutes.",
+
+  "title": "Giro Vagabondo",
+  "subtitle": { "en": "Il Giro d'Italia 2028", "it": "Il Giro d'Italia 2028" },
+  "tagline": { "en": "60 years. 42 days. One motorcycle.", "it": "60 anni. 42 giorni. Una moto." },
+  "intro": {
+    "en": "On October 10, 2028 I turn sixty. I'm celebrating with six weeks alone on a motorcycle, riding a slow clockwise loop around Italy from Milano and back. I'll stop in small towns, eat regional food, ride beautiful roads and see old friends while making new ones.",
+    "it": "Il 10 ottobre 2028 compio sessant'anni. Li festeggio con sei settimane da solo in moto: un lento giro d'Italia in senso orario, da Milano a Milano. Piccoli paesi, cucina regionale, strade bellissime, vecchi amici e, spero, tanti nuovi."
+  },
+
+  "lead": {
+    "en": "An Italian adventure on two wheels, celebrating sixty years of life through roads, food, friendship and discovery.",
+    "it": "Un'avventura italiana su due ruote, per festeggiare sessant'anni di vita tra strade, cucina, amicizia e scoperta."
+  },
+
+  "_tiles_help": "The three photo tiles under the intro on the home page. image = a filename in italia/content/photos/ (leave empty for the illustrated placeholder).",
+  "tiles": {
+    "route":   { "image": "giro-route.png", "alt": { "en": "Motorcycles on a winding pass below the Dolomites in autumn", "it": "Moto su un passo tortuoso sotto le Dolomiti in autunno" } },
+    "host":    { "image": "giro-host.png", "alt": { "en": "Friends laughing around an outdoor dinner table as wine is poured", "it": "Amici che ridono intorno a una tavola all'aperto mentre si versa il vino" } },
+    "journal": { "image": "giro-journal.png", "alt": { "en": "An open journal, a pen, an espresso and an old map of Italy on a café table", "it": "Un diario aperto, una penna, un espresso e una vecchia carta d'Italia su un tavolino" } }
+  },
+
+  "_phase_help": "planning = countdown before departure | traveling = journey progress | completed = final diary and statistics",
+  "phase": "planning",
+
+  "tripStart": "2028-10-05",
+  "tripEnd": "2028-11-15",
+  "birthday": "2028-10-10",
+  "distance": { "en": "≈ 4,500–5,000 km", "it": "≈ 4.500–5.000 km" },
+
+  "_show_help": "true/false — choose what appears publicly",
+  "show": {
+    "countdown": true,
+    "currentRegion": true,
+    "hostPage": true,
+    "followForm": true,
+    "yoinkLink": true
+  },
+
+  "heroImage": "giro-hero.png",
+  "heroImageAlt": { "en": "A loaded motorcycle parked on a coast road above a seaside village and the Mediterranean", "it": "Una moto con le borse parcheggiata su una strada costiera sopra un paese sul mare" },
+
+  "social": [
+    { "label": "Yoink Adventures", "url": "https://yoinkadventures.com" }
+  ]
+}

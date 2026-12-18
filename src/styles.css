@@ -159,8 +159,9 @@ p { margin: 0 0 1em; }
 .site-nav .btn--cta { width: 100%; }
 .site-nav a, .brand { white-space: nowrap; }
 
-/* Full menu only when 6 links + button fit on one line; otherwise the ☰ menu */
-@media (min-width: 1024px) {
+/* Full menu only when 7 links + button fit on one line; otherwise the ☰ menu
+   (raised from 1024px when the Italia 2028 tab was added) */
+@media (min-width: 1140px) {
   .nav-toggle { display: none; }
   .site-nav {
     display: flex; align-items: center; gap: 1rem;

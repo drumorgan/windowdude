@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { buildItalia } from './scripts/italia/build.mjs';
 
 const root = import.meta.dirname;
 
@@ -75,7 +76,12 @@ const PAGES = {
   'quote-tool/index.html': 'quoteTool', // private: noindex, not in sitemap
 };
 
-export default defineConfig({
+// Giro Vagabondo (/italia/): pages are generated from italia/content/ on every
+// dev/build run and added to PAGES here (so the sitemap includes them too).
+export default defineConfig(async ({ command }) => {
+  const italia = await buildItalia({ root, command });
+  Object.assign(PAGES, italia.pages);
+  return {
   base: '/',
   plugins: [vegasSwitch, versionAssets, sitemap],
   define: {
@@ -98,4 +104,5 @@ export default defineConfig({
       input: Object.fromEntries(Object.entries(PAGES).map(([file, name]) => [name, resolve(root, file)])),
     },
   },
+};
 });

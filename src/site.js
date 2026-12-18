@@ -37,6 +37,7 @@ const CITIES = {
       { label: 'About', href: '/about/' },
       { label: 'Trusted Pros', href: '/trusted-pros/' },
       { label: 'FAQ', href: '/#faq' },
+      { label: 'Italia 2028', href: '/italia/' }, // Dru's 60th-birthday motorcycle trip
     ],
     footer: [
       { label: 'Los Angeles', href: '/' },
@@ -72,7 +73,10 @@ const CITIES = {
 };
 
 // Every page links the Privacy Policy (required for SMS approval)
-const FOOTER_ALWAYS = [{ label: 'Privacy Policy & SMS Terms', href: '/privacy-policy/' }];
+const FOOTER_ALWAYS = [
+  { label: 'Italia 2028', href: '/italia/' },
+  { label: 'Privacy Policy & SMS Terms', href: '/privacy-policy/' },
+];
 
 function currentCity() {
   const path = location.pathname;
