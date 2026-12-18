@@ -106,7 +106,10 @@ Text in Markdown. **Bold**, *italic*, [links](https://…), and photos inline:
 ## Form submissions
 
 Host offers, suggestions, follow sign-ups and unsubscribes are emailed to
-drumorgan@gmail.com (subject starts with **[Giro]**; Reply-To is the sender). A backup
+drumorgan@gmail.com from **giro@yoinkadventures.com** (subject starts with **[Giro]**;
+Reply-To is the person who submitted). It sends as yoinkadventures.com because that
+domain's email settings authorize the InMotion server; windowdude.com's only allow
+Microsoft 365, so mail sent as windowdude.com from InMotion was dropped. A backup
 of every submission is also saved **outside the website folder** on InMotion:
 cPanel → File Manager → your home folder → `giro-private/` (`host.jsonl`, `suggest.jsonl`,
 `follow.jsonl`, `unsubscribe.jsonl`), one submission per line. Nothing is ever
