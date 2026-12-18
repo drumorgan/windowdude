@@ -20,7 +20,11 @@ function starts(string $hay, string $needle): bool { return strncmp($hay, $needl
 function cut(string $s, int $max): string { return function_exists('mb_substr') ? mb_substr($s, 0, $max) : substr($s, 0, $max); }
 
 const NOTIFY_TO   = 'drumorgan@gmail.com';
-const MAIL_FROM   = 'giro@windowdude.com';      // envelope sender on windowdude.com
+// Sender must be a domain whose SPF authorizes this InMotion server. windowdude.com's
+// SPF allows only Microsoft 365 (-all), so its mail was silently dropped.
+// yoinkadventures.com's SPF includes this server + relay.mailchannels.net, and the
+// envelope (-f) matches the From domain, so strict DMARC alignment passes.
+const MAIL_FROM   = 'giro@yoinkadventures.com';
 const MAX_PER_HOUR = 8;                        // submissions per IP per hour
 const MIN_SECONDS = 3;                         // faster than this = a bot
 
