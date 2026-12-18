@@ -19,7 +19,11 @@ function has(string $hay, string $needle): bool { return strpos($hay, $needle) !
 function starts(string $hay, string $needle): bool { return strncmp($hay, $needle, strlen($needle)) === 0; }
 function cut(string $s, int $max): string { return function_exists('mb_substr') ? mb_substr($s, 0, $max) : substr($s, 0, $max); }
 
-const NOTIFY_TO   = 'drumorgan@gmail.com';
+// Where notifications go. NOT in this public repo: the build writes config.php from
+// the GitHub Actions variable GIRO_NOTIFY_TO (Settings → Secrets and variables →
+// Actions → Variables). Empty = no email; submissions are still saved privately.
+$giroConfig = is_file(__DIR__ . '/config.php') ? (include __DIR__ . '/config.php') : [];
+define('NOTIFY_TO', is_array($giroConfig) && isset($giroConfig['notify_to']) && filter_var($giroConfig['notify_to'], FILTER_VALIDATE_EMAIL) ? $giroConfig['notify_to'] : '');
 // Sender must be a domain whose SPF authorizes this InMotion server. windowdude.com's
 // SPF allows only Microsoft 365 (-all), so its mail was silently dropped.
 // yoinkadventures.com's SPF includes this server + relay.mailchannels.net, and the
@@ -198,21 +202,101 @@ if ($dir !== '') {
     $stored = @file_put_contents($dir . "/{$form}.jsonl", json_encode($record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX) !== false;
 }
 
-// --- 2. Email to Dru ---------------------------------------------------------
-$lines = [];
-foreach ($record as $k => $v) {
-    if (is_bool($v)) $v = $v ? 'yes' : 'no';
-    if (is_array($v)) $v = implode(', ', $v);
-    $lines[] = str_pad($k . ':', 13) . (has((string)$v, "\n") ? "\n" . $v : $v);
+// --- 2. Email to Dru: a readable note (empty fields left out) ---------------
+const SUGGEST_LABELS = ['town' => 'Small town', 'road' => 'Scenic motorcycle road', 'restaurant' => 'Restaurant / trattoria', 'dish' => 'Local dish', 'coffee' => 'Coffee / bar', 'gelato' => 'Gelateria', 'landmark' => 'Historic landmark', 'beach' => 'Beach', 'festival' => 'Festival / sagra', 'gem' => 'Hidden gem'];
+const OFFER_LABELS = ['bedroom' => 'a spare bedroom', 'couch' => 'a couch', 'dinner' => 'dinner together', 'coffee' => 'a coffee', 'tour' => 'a local tour', 'ride' => 'a day riding together', 'tips' => 'tips for their region'];
+const WIFI_LABELS = ['yes' => 'yes', 'no' => 'no', 'unsure' => 'not sure'];
+const PARKING_LABELS = ['garage' => 'garage / covered', 'courtyard' => 'private courtyard', 'street' => 'street', 'unsure' => 'not sure'];
+
+function stopTitle(string $id): string {
+    if ($id === '') return '';
+    $file = __DIR__ . '/stops.json';
+    $map = is_file($file) ? (json_decode((string)@file_get_contents($file), true) ?: []) : [];
+    return $map[$id] ?? $id;
 }
-$body = implode("\n", $lines) . "\n\n— Sent from windowdude.com/italia/ (backup saved on server: " . ($stored ? 'yes' : 'NO') . ")\n";
+function line(array &$out, string $label, string $value): void {
+    if (trim($value) !== '') $out[] = $label . ': ' . $value;
+}
+function block(array &$out, string $label, string $text): void {
+    if (trim($text) === '') return;
+    $out[] = '';
+    $out[] = $label . ':';
+    foreach (explode("\n", $text) as $l) $out[] = '  ' . rtrim($l);
+}
+
+$out = [];
+$who = $record['name'] ?? '';
+$whoLine = trim($who . ($emailOk ? " <{$email}>" : ''));
+switch ($form) {
+    case 'host':
+        $out[] = 'New hosting offer';
+        $out[] = str_repeat('=', strlen(end($out)));
+        $out[] = "{$record['name']}, {$record['town']} ({$record['region']})";
+        $out[] = '';
+        line($out, 'Offers', implode(', ', array_map(fn($k) => OFFER_LABELS[$k] ?? $k, $record['offers'])));
+        line($out, 'Dates', $record['dates']);
+        line($out, 'Nights', $record['nights']);
+        line($out, 'Wi-Fi', WIFI_LABELS[$record['wifi']] ?? '');
+        line($out, 'Motorcycle parking', PARKING_LABELS[$record['parking']] ?? '');
+        block($out, 'Message', $record['message']);
+        $out[] = '';
+        line($out, 'Email', $email);
+        $out[] = 'Agreed to be contacted: yes. Hit Reply to answer them.';
+        $out[] = 'Remember: an offer, not a booking. Nothing is published.';
+        break;
+
+    case 'suggest':
+        $out[] = 'New suggestion';
+        $out[] = str_repeat('=', strlen(end($out)));
+        $cat = SUGGEST_LABELS[$record['category']] ?? $record['category'];
+        $out[] = "{$record['place']} ({$cat})";
+        $out[] = $record['location'] . ($record['region'] !== '' ? ", {$record['region']}" : '');
+        line($out, 'Near stop', stopTitle($record['stop']));
+        block($out, 'Why', $record['description']);
+        if ($record['maps'] !== '') { $out[] = ''; $out[] = 'Map: ' . $record['maps']; }
+        $out[] = '';
+        line($out, 'From', $whoLine);
+        $out[] = 'Show their first name on the site: ' . ($record['credit_ok'] ? 'yes' : 'no');
+        $out[] = '';
+        $out[] = 'To put it on the route, ask Claude to add "' . $record['place'] . '" to a stop.';
+        break;
+
+    case 'follow':
+        $out[] = 'New follower';
+        $out[] = str_repeat('=', strlen(end($out)));
+        $out[] = $whoLine;
+        $out[] = 'Updates in: ' . (['en' => 'English', 'it' => 'Italian', 'both' => 'English and Italian'][$record['pref']] ?? 'English');
+        $out[] = 'Opted in to email updates: yes';
+        break;
+
+    case 'unsubscribe':
+        $out[] = $record['delete_all'] ? 'Remove from the list AND delete all their data' : 'Remove from the list';
+        $out[] = str_repeat('=', strlen(end($out)));
+        $out[] = $email;
+        $out[] = '';
+        $out[] = $record['delete_all']
+            ? 'Delete this address from your follower list and every line with it in giro-private/ (host, suggest, follow), then reply to confirm.'
+            : 'Delete this address from your follower list, then reply to confirm.';
+        break;
+}
+try {
+    $when = (new DateTime('now', new DateTimeZone('America/Los_Angeles')))->format('D M j, Y, g:i A') . ' (LA time)';
+} catch (Exception $e) {
+    $when = gmdate('Y-m-d H:i') . ' UTC';
+}
+$out[] = '';
+$out[] = '--';
+$out[] = 'Received ' . $when . ' · page in ' . ($lang === 'it' ? 'Italian' : 'English') . ' · backup saved on server: ' . ($stored ? 'yes' : 'NO');
+$out[] = 'windowdude.com/italia';
+$body = implode("\n", $out) . "\n";
+
 $headers = [
     'From: Giro Vagabondo <' . MAIL_FROM . '>',
     'Content-Type: text/plain; charset=UTF-8',
     'X-Mailer: giro-vagabondo',
 ];
 if ($emailOk) $headers[] = 'Reply-To: ' . $email;
-$emailed = @mail(
+$emailed = NOTIFY_TO !== '' && @mail(
     NOTIFY_TO,
     '=?UTF-8?B?' . base64_encode('[Giro] ' . oneLine($subject)) . '?=',
     $body,

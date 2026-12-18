@@ -350,10 +350,10 @@ ${body}
           <div class="g-stop-meta"><span class="g-stop-num">${s.n}</span>${statusBadge(s.status)}</div>
           <h3>${tx(s.title)}</h3>
           <p class="g-stop-when">${dateRange(s)} · ${esc(s.region)}</p>
-          ${tx(s.description, 'p')}
+          ${(() => { const d = L(s.description); return t(md.parseInline(esc(d.en)), md.parseInline(esc(d.it)), 'p'); })()}
           ${ex.en ? `<div class="g-stop-explore"><h4>${t('Things I might explore', 'Cosa potrei scoprire')}</h4>${t(`<ul><li>${ex.en}</li></ul>`, `<ul><li>${ex.it}</li></ul>`, 'div')}</div>` : ''}
           ${meet.length ? `<div class="g-stop-meet"><h4>${t("Who I'll see", 'Chi incontrerò')}</h4><ul>${meet.map((m) => `<li><span class="g-meet-type">${tx(MEETUPS[m.type] || MEETUPS.meet)}</span> ${tx(m.note)}</li>`).join('')}</ul></div>` : ''}
-          ${sugg.length ? `<div class="g-stop-sugg"><h4>${t('Suggested by friends', 'Consigliati dagli amici')}</h4><ul>${sugg.map((x) => `<li><strong>${esc(x.name)}</strong>${x.note ? ` — ${tx(x.note)}` : ''}${x.by ? ` <span class="g-muted">(${esc(x.by)})</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+          ${sugg.length ? `<div class="g-stop-sugg"><h4>${t('Suggested by friends', 'Consigliati dagli amici')}</h4><ul>${sugg.map((x) => `<li><strong>${/^https:\/\//.test(x.link || '') ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</strong>${x.note ? ` — ${tx(x.note)}` : ''}${x.by ? ` <span class="g-muted">(${esc(x.by)})</span>` : ''}</li>`).join('')}</ul></div>` : ''}
           <div class="g-stop-actions">
             <button type="button" class="g-btn g-btn--small g-btn--ghost" data-fly="${esc(s.id)}">${t('Show on map', 'Mostra sulla mappa')}</button>
             <a class="g-btn g-btn--small" href="${BASE}/consigliami/?stop=${encodeURIComponent(s.id)}#form">${t('Suggest a place nearby', 'Consigliami un posto qui')}</a>
@@ -871,6 +871,19 @@ ${body}
       ${invite}`,
     }));
   });
+
+  // Form notification address: comes from the GitHub Actions variable GIRO_NOTIFY_TO,
+  // never from this public repo. Written next to submit.php as config.php (PHP, so a
+  // browser asking for it gets nothing). Missing = no emails, submissions still saved.
+  mkdirSync(join(pubRoot, 'api'), { recursive: true });
+  const notifyTo = (process.env.GIRO_NOTIFY_TO || '').trim();
+  if (notifyTo && !/^[^\s@'"\\]+@[^\s@'"\\]+\.[^\s@'"\\]+$/.test(notifyTo)) throw new Error('GIRO_NOTIFY_TO is not a valid email address');
+  writeFileSync(join(pubRoot, 'api/config.php'), `<?php\n// Generated at build from GIRO_NOTIFY_TO. Do not edit or commit.\nreturn ['notify_to' => '${notifyTo}'];\n`);
+  if (!notifyTo) warn('GIRO_NOTIFY_TO is not set, so form submissions will be saved on the server but NOT emailed. Add it under GitHub → Settings → Secrets and variables → Actions → Variables.');
+
+  // Stop titles for the form handler's emails (public route info only)
+  mkdirSync(join(pubRoot, 'api'), { recursive: true });
+  writeFileSync(join(pubRoot, 'api/stops.json'), JSON.stringify(Object.fromEntries(stops.map((x) => [x.id, `${x.n}. ${L(x.title).en} (${fmtRange(x.arrive, x.depart, 'en')})`]))));
 
   // RSS feed (lets people follow without an account or email)
   const feedItems = posts.slice(0, 30).map((p) => `    <item>

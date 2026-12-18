@@ -7,6 +7,8 @@ italia/**/*.html
 public/italia/photos/
 public/italia/og.jpg
 public/italia/diario/
+public/italia/api/stops.json
+public/italia/api/config.php
 
 # Local form-test output (on the server this lives outside the web root)
 giro-private/

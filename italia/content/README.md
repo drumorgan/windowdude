@@ -43,12 +43,13 @@ Matera with these 3 photos"* or *"mark Gargano as visited"*.
   "status": "planned",                  // planned | confirmed | visited | skipped
   "published": true,                    // false = hidden from the website
   "points": [[40.6664, 16.6043]],       // [lat, lng]; first = map pin, more = route shape
-  "description": { "en": "…", "it": "…" },
+  "description": { "en": "…", "it": "…" },   // links allowed: [Pasta site](https://example.com)
   "explore": { "en": ["…"], "it": ["…"] },
   "photo": "matera-sassi.jpg",          // a file in photos/, or ""
   "photoAlt": { "en": "The Sassi at dusk", "it": "I Sassi al tramonto" },
   "suggestions": [                      // approved visitor suggestions (shown publicly)
-    { "name": "Trattoria da Nino", "note": { "en": "Best peperoni cruschi", "it": "…" }, "by": "Maria" }
+    { "name": "Trattoria da Nino", "note": { "en": "Best peperoni cruschi", "it": "…" }, "by": "Maria",
+      "link": "https://maps.app.goo.gl/…" }   // optional: makes the name a Maps link
   ]
 }
 ```
@@ -105,8 +106,10 @@ Text in Markdown. **Bold**, *italic*, [links](https://…), and photos inline:
 
 ## Form submissions
 
-Host offers, suggestions, follow sign-ups and unsubscribes are emailed to
-drumorgan@gmail.com from **giro@yoinkadventures.com** (subject starts with **[Giro]**;
+Host offers, suggestions, follow sign-ups and unsubscribes are emailed to the
+address in the GitHub Actions **variable** `GIRO_NOTIFY_TO` (kept out of this public
+repo; if it's missing, nothing is emailed but submissions are still saved) from
+**giro@yoinkadventures.com** (subject starts with **[Giro]**;
 Reply-To is the person who submitted). It sends as yoinkadventures.com because that
 domain's email settings authorize the InMotion server; windowdude.com's only allow
 Microsoft 365, so mail sent as windowdude.com from InMotion was dropped. A backup
@@ -118,7 +121,8 @@ published automatically. The public privacy page is `/italia/privacy/` (text in
 of 2029, and when someone asks to be removed or deleted (subject **UNSUBSCRIBE** or
 **DELETE ALL DATA**), remove them from your list and the `giro-private/` files, then reply to confirm. To show a suggestion, add it to that stop's `suggestions`.
 
-The email address and limits are at the top of `public/italia/api/submit.php`.
+Spam limits and the sending address are at the top of `public/italia/api/submit.php`.
+To change where notifications go, edit the `GIRO_NOTIFY_TO` variable on GitHub and re-run the deploy.
 
 ## Map
 

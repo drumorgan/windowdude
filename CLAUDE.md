@@ -13,4 +13,5 @@ Dru's 60th-birthday motorcycle trip (Oct 5 – Nov 15, 2028). Its own look (`src
   `scripts/italia/build.mjs` (called from `vite.config.js`) into `italia/**/index.html`, which are gitignored; never edit them.
 - Forms post to `public/italia/api/submit.php` (emails Dru, private backup outside the web root). No database.
 - Route map: Google Maps (`src/italia/gmap.js`) when GOOGLE_MAPS_KEY / GOOGLE_MAPS_MAP_ID are set in GitHub Actions; falls back to Leaflet (`map.js`).
+- Notification address comes from the GitHub variable GIRO_NOTIFY_TO (build writes `public/italia/api/config.php`, gitignored). Never hardcode it.
 - The repo is public: never commit host names, addresses or contact details.
