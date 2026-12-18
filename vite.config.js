@@ -102,7 +102,10 @@ export default defineConfig(async ({ command }) => {
       // .htaccess makes browsers revalidate /assets/ so updates show immediately.
       output: {
         entryFileNames: 'assets/[name].js',
-        chunkFileNames: 'assets/[name].js',
+        // Exception: the lazily loaded Italia map code (gmap.js, map.js) gets a new
+        // name each build. Pages import it from inside italia.js, so ?v= can't
+        // reach it, and Safari/NGINX would keep serving an old copy.
+        chunkFileNames: (chunk) => (['gmap', 'map'].includes(chunk.name) ? 'assets/[name]-[hash].js' : 'assets/[name].js'),
         assetFileNames: 'assets/[name][extname]',
       },
       input: Object.fromEntries(Object.entries(PAGES).map(([file, name]) => [name, resolve(root, file)])),
