@@ -1,10 +1,11 @@
-// Route map (Leaflet + CARTO "Voyager" tiles from OpenStreetMap data; no API key).
+// Backup route map (Leaflet + OpenStreetMap's own tiles; no API key). Used when
+// Google Maps isn't configured or fails. (CARTO's free tiles now require a key.)
 // Points are approximate, town-level only, straight from itinerary.json.
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
-const TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
-const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -22,7 +23,7 @@ export function createMap(el, route, { mode, lang }) {
     attributionControl: true,
   });
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-  L.tileLayer(TILES, { attribution: ATTRIBUTION, subdomains: 'abcd', maxZoom: 18, detectRetina: true }).addTo(map);
+  L.tileLayer(TILES, { attribution: ATTRIBUTION, maxZoom: 18 }).addTo(map);
 
   const all = route.flatMap((s) => s.points);
   if (!all.length) return map;

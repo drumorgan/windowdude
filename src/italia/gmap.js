@@ -24,7 +24,9 @@ export async function createMap(el, route, { mode, lang, key, mapId, onAuthFail 
   // Google calls this global when the key is invalid, restricted, or billing is off
   window.gm_authFailure = () => onAuthFail(new Error('Google rejected the Maps API key (check the website restriction, that the Maps JavaScript API is enabled, and billing)'));
   await loadGoogle(key, lang());
-  const { Map, InfoWindow, Polyline, LatLngBounds } = await google.maps.importLibrary('maps');
+  // LatLngBounds lives in the 'core' library, not 'maps'
+  const { Map, InfoWindow, Polyline } = await google.maps.importLibrary('maps');
+  const { LatLngBounds } = await google.maps.importLibrary('core');
   const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
 
   const preview = mode === 'preview';
