@@ -1,0 +1,110 @@
+# Giro Vagabondo: how to edit windowdude.com/italia/
+
+Everything on the Italy pages comes from this folder. Change a file, commit it to
+`main`, and the site rebuilds and goes live in about 2 minutes. If something is
+wrong (bad JSON, a missing photo), the GitHub Actions run fails or lists a ⚠️
+warning in its summary, and the live site stays as it was.
+
+> ⚠️ This repo is **public**. Never put a host's name, address, phone or email in
+> these files. Hosting offers only arrive by email (and in the private server file).
+
+You can always just ask Claude Code, for example *"Italia: add a journal post from
+Matera with these 3 photos"* or *"mark Gargano as visited"*.
+
+## Files
+
+| File | What it controls |
+|---|---|
+| `settings.json` | Title, tagline, intro, **phase**, trip dates, hero and tile photos, what to show |
+| `itinerary.json` | The route: every stop, its dates, status and map points |
+| `posts/*.md` | Journal entries (one file each; optional `.it.md` Italian version) |
+| `pages/chi-sono.md` | The About page (`chi-sono.it.md` = Italian) |
+| `photos/` | Original photos. The build resizes them and strips GPS/location data |
+
+## Trip phase (settings.json)
+
+```json
+"phase": "planning"
+```
+- `planning`: countdown to departure
+- `traveling`: "Day X of 42" progress bar and the approximate current area (from the stop whose dates include today; set `"currentRegion": false` under `show` to hide it)
+- `completed`: final statistics
+
+## Itinerary stops (itinerary.json)
+
+```json
+{
+  "id": "matera",                       // short, unique, used in links (#matera)
+  "title": { "en": "Matera", "it": "Matera" },
+  "region": "Basilicata",
+  "area": "south",                      // north | centre | south | islands
+  "arrive": "2028-10-23",
+  "depart": "2028-10-23",
+  "status": "planned",                  // planned | confirmed | visited | skipped
+  "published": true,                    // false = hidden from the website
+  "points": [[40.6664, 16.6043]],       // [lat, lng]; first = map pin, more = route shape
+  "description": { "en": "…", "it": "…" },
+  "explore": { "en": ["…"], "it": ["…"] },
+  "photo": "matera-sassi.jpg",          // a file in photos/, or ""
+  "photoAlt": { "en": "The Sassi at dusk", "it": "I Sassi al tramonto" },
+  "suggestions": [                      // approved visitor suggestions (shown publicly)
+    { "name": "Trattoria da Nino", "note": { "en": "Best peperoni cruschi", "it": "…" }, "by": "Maria" }
+  ]
+}
+```
+- **Reorder** stops by moving the whole `{ … }` block; numbers follow the order.
+- Keep points **approximate** (town level). Never a host's house.
+- To get coordinates: long-press a spot in Google Maps; the numbers it shows are `lat, lng`.
+- Only add `"by"` to a suggestion if the person ticked "you may show my first name".
+
+## Journal posts (posts/)
+
+File name: `YYYY-MM-DD-short-name.md`, which becomes `/italia/diario/short-name/`.
+
+```markdown
+---
+title: Into the Dolomites
+date: 2028-10-07
+category: road
+location: Passo Sella
+stop: pergine-dolomiti
+cover: sella-pass.jpg
+cover_alt: The bike at the top of Passo Sella
+photos: sella-1.jpg, sella-2.jpg, lunch.jpg
+tags: dolomites, passes
+status: published
+---
+
+Text in Markdown. **Bold**, *italic*, [links](https://…), and photos inline:
+
+![Polenta at the rifugio](lunch.jpg "Lunch at 2,200 m")
+```
+
+- `category`: planning | motorcycle | logistics | people | road | food | places | reflections
+- `status: draft` keeps it off the site.
+- **Quick update from the road:** leave out `title`. It becomes "Location, date" and shows as a short note. The minimum is just `date`, `location` and a few lines of text.
+- **Italian version:** same file name ending in `.it.md`, with just `title:` in its header and the Italian text. If it's missing, Italian readers see the English with a short note.
+
+## Photos (photos/)
+
+- JPEG, PNG or WebP. Any size: the build makes 1600px and 800px versions.
+- Location (GPS) data is removed automatically.
+- iPhone `.HEIC` files are skipped with a warning. Uploading through Safari normally converts them to JPEG; otherwise set Settings → Camera → Formats → Most Compatible.
+- To replace a photo, use a **new file name** (browsers cache images for 30 days).
+
+## Form submissions
+
+Host offers, suggestions, follow sign-ups and unsubscribes are emailed to
+drumorgan@gmail.com (subject starts with **[Giro]**; Reply-To is the sender). A backup
+of every submission is also saved **outside the website folder** on InMotion:
+cPanel → File Manager → your home folder → `giro-private/` (`host.jsonl`, `suggest.jsonl`,
+`follow.jsonl`, `unsubscribe.jsonl`), one submission per line. Nothing is ever
+published automatically. To show a suggestion, add it to that stop's `suggestions`.
+
+The email address and limits are at the top of `public/italia/api/submit.php`.
+
+## Map
+
+Leaflet with free CARTO "Voyager" tiles (OpenStreetMap data). No API key. The
+attribution in the map corner is required; don't remove it. CARTO's free basemaps are
+fine for a personal site's traffic.

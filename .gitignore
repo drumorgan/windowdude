@@ -1,3 +1,13 @@
 node_modules/
 dist/
 .DS_Store
+
+# Giro Vagabondo: generated from italia/content/ by scripts/italia/build.mjs
+italia/**/*.html
+public/italia/photos/
+public/italia/og.jpg
+public/italia/diario/
+
+# Local form-test output (on the server this lives outside the web root)
+giro-private/
+public/italia/api/private/

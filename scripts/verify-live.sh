@@ -33,10 +33,12 @@ for page in $PAGES; do
   # 1) Fresh copy (bypasses caches): must load and use the stable asset names
   code=$(fetch "$url?$BUST" "$TMP/fresh.html")
   if [ "$code" != "200" ]; then fail "$page returned HTTP $code"; continue; fi
-  if grep -q '/assets/site.css?v=' "$TMP/fresh.html" && grep -q '/assets/site.js?v=' "$TMP/fresh.html"; then
+  # Italy pages (/italia/) use their own italia.css/italia.js
+  case "$page" in /italia/*) A=italia ;; *) A=site ;; esac
+  if grep -q "/assets/$A.css?v=" "$TMP/fresh.html" && grep -q "/assets/$A.js?v=" "$TMP/fresh.html"; then
     pass "$page loads (fresh copy)"
   else
-    fail "$page fresh copy doesn't reference versioned /assets/site.css and /assets/site.js"
+    fail "$page fresh copy doesn't reference versioned /assets/$A.css and /assets/$A.js"
   fi
 
   # 2) What visitors actually get (may come from a cache): every CSS/JS it asks for must load
