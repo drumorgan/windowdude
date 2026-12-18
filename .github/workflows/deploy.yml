@@ -29,6 +29,10 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+        env:
+          # Italia route map (optional; without them the free map is used)
+          GOOGLE_MAPS_KEY: ${{ secrets.GOOGLE_MAPS_KEY }}
+          GOOGLE_MAPS_MAP_ID: ${{ vars.GOOGLE_MAPS_MAP_ID }}
 
       - name: FTP deploy
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
