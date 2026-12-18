@@ -52,6 +52,17 @@ Matera with these 3 photos"* or *"mark Gargano as visited"*.
   ]
 }
 ```
+- **Who I'll see** (shown on the stop as "Who I'll see", and as a "Friends here" tag on home-page cards).
+  Add once something is agreed. Keep it **anonymous**: no names, streets or businesses that identify a home.
+  ```json
+  "meetups": [
+    { "type": "stay",   "note": { "en": "an old friend from Rome", "it": "un vecchio amico di Roma" } },
+    { "type": "dinner", "note": { "en": "a local family", "it": "una famiglia del posto" } },
+    { "type": "ride",   "note": { "en": "two riders from the area", "it": "due motociclisti della zona" } }
+  ]
+  ```
+  type: `stay` (Staying with) · `dinner` · `coffee` · `tour` (Showing me around) · `ride` · `meet`
+  Tip: set the stop's `status` to `confirmed` when its plans are settled.
 - **Reorder** stops by moving the whole `{ … }` block; numbers follow the order.
 - Keep points **approximate** (town level). Never a host's house.
 - To get coordinates: long-press a spot in Google Maps; the numbers it shows are `lat, lng`.
@@ -99,7 +110,10 @@ drumorgan@gmail.com (subject starts with **[Giro]**; Reply-To is the sender). A 
 of every submission is also saved **outside the website folder** on InMotion:
 cPanel → File Manager → your home folder → `giro-private/` (`host.jsonl`, `suggest.jsonl`,
 `follow.jsonl`, `unsubscribe.jsonl`), one submission per line. Nothing is ever
-published automatically. To show a suggestion, add it to that stop's `suggestions`.
+published automatically. The public privacy page is `/italia/privacy/` (text in
+`scripts/italia/build.mjs` → PRIVACY). Promises it makes: delete everything by the end
+of 2029, and when someone asks to be removed or deleted (subject **UNSUBSCRIBE** or
+**DELETE ALL DATA**), remove them from your list and the `giro-private/` files, then reply to confirm. To show a suggestion, add it to that stop's `suggestions`.
 
 The email address and limits are at the top of `public/italia/api/submit.php`.
 

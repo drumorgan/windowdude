@@ -195,6 +195,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
 .g-stop-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .g-stop-when { color: var(--muted); font-weight: 600; margin-bottom: 0.6em; }
 .g-stop-explore ul, .g-stop-sugg ul { margin: 0 0 1em; padding-left: 1.2em; }
+.g-stop-meet { background: #eef1e0; border-radius: var(--radius-sm); padding: 12px 14px; margin: 0 0 1em; }
+.g-stop-meet h4 { margin-bottom: 0.4em; }
+.g-stop-meet ul { list-style: none; margin: 0; padding: 0; }
+.g-stop-meet li + li { margin-top: 4px; }
+.g-meet-type { font-weight: 700; color: var(--olive-deep); }
+.g-meet-badge { display: inline-block; margin-left: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--olive-deep); background: #e3e9cf; border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
+.g-form-privacy { text-align: center; margin-top: 10px; }
 .g-stop-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 @media (min-width: 760px) {
   .g-stop { grid-template-columns: 300px 1fr; }
