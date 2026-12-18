@@ -3,354 +3,705 @@
   "stops": [
     {
       "id": "milano-start",
-      "title": { "en": "Milano", "it": "Milano" },
+      "title": {
+        "en": "Milano",
+        "it": "Milano"
+      },
       "region": "Lombardia",
       "area": "north",
       "arrive": "2028-10-05",
       "depart": "2028-10-05",
       "status": "planned",
       "published": true,
-      "points": [[45.4642, 9.19]],
+      "points": [
+        [
+          45.4642,
+          9.19
+        ]
+      ],
       "description": {
         "en": "Where it all begins: pick up the motorcycle, check the luggage one last time and point the front wheel north-east.",
         "it": "Dove tutto comincia: ritiro la moto, ultimo controllo ai bagagli e via verso nord-est."
       },
       "explore": {
-        "en": ["Picking up the bike", "A first aperitivo"],
-        "it": ["Ritiro della moto", "Il primo aperitivo"]
+        "en": [
+          "Picking up the bike",
+          "A first aperitivo"
+        ],
+        "it": [
+          "Ritiro della moto",
+          "Il primo aperitivo"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "pergine-dolomiti",
-      "title": { "en": "Pergine Valsugana & the Dolomites", "it": "Pergine Valsugana e Dolomiti" },
+      "title": {
+        "en": "Pergine Valsugana & the Dolomites",
+        "it": "Pergine Valsugana e Dolomiti"
+      },
       "region": "Trentino",
       "area": "north",
       "arrive": "2028-10-06",
       "depart": "2028-10-10",
       "status": "planned",
       "published": true,
-      "points": [[46.0617, 11.2386], [46.4766, 11.7697]],
+      "points": [
+        [
+          46.0617,
+          11.2386
+        ],
+        [
+          46.4766,
+          11.7697
+        ]
+      ],
       "description": {
         "en": "My family roots. Five days among the valleys and mountain passes of Trentino, ending with my 60th birthday on October 10.",
         "it": "Le mie radici. Cinque giorni tra valli e passi del Trentino, fino al mio sessantesimo compleanno il 10 ottobre."
       },
       "explore": {
-        "en": ["Family places in Valsugana", "Dolomite passes", "A birthday dinner"],
-        "it": ["I luoghi di famiglia in Valsugana", "I passi dolomitici", "Una cena di compleanno"]
+        "en": [
+          "Family places in Valsugana",
+          "Dolomite passes",
+          "A birthday dinner"
+        ],
+        "it": [
+          "I luoghi di famiglia in Valsugana",
+          "I passi dolomitici",
+          "Una cena di compleanno"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "chioggia-ravenna",
-      "title": { "en": "Chioggia & Ravenna", "it": "Chioggia e Ravenna" },
+      "title": {
+        "en": "Chioggia & Ravenna",
+        "it": "Chioggia e Ravenna"
+      },
       "region": "Veneto · Emilia-Romagna",
       "area": "north",
       "arrive": "2028-10-11",
       "depart": "2028-10-12",
       "status": "planned",
       "published": true,
-      "points": [[45.2186, 12.2797], [44.4184, 12.2035]],
+      "points": [
+        [
+          45.2186,
+          12.2797
+        ],
+        [
+          44.4184,
+          12.2035
+        ]
+      ],
       "description": {
         "en": "Down from the mountains to the lagoon, then south along the Po delta to Ravenna.",
         "it": "Dalle montagne alla laguna, poi giù lungo il delta del Po fino a Ravenna."
       },
       "explore": {
-        "en": ["Chioggia's canals and fish market", "Ravenna's mosaics"],
-        "it": ["I canali e il mercato del pesce di Chioggia", "I mosaici di Ravenna"]
+        "en": [
+          "Chioggia's canals and fish market",
+          "Ravenna's mosaics"
+        ],
+        "it": [
+          "I canali e il mercato del pesce di Chioggia",
+          "I mosaici di Ravenna"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "marche",
-      "title": { "en": "Le Marche", "it": "Marche" },
+      "title": {
+        "en": "Le Marche",
+        "it": "Marche"
+      },
       "region": "Marche",
       "area": "centre",
       "arrive": "2028-10-13",
       "depart": "2028-10-15",
       "status": "planned",
       "published": true,
-      "points": [[43.7262, 12.6365], [43.5228, 13.6178]],
+      "points": [
+        [
+          43.7262,
+          12.6365
+        ],
+        [
+          43.5228,
+          13.6178
+        ]
+      ],
       "description": {
         "en": "Hill towns, quiet back roads and the Adriatic coast. Recommendations very welcome here.",
         "it": "Borghi in collina, strade secondarie tranquille e la costa adriatica. Qui i consigli sono più che benvenuti."
       },
       "explore": {
-        "en": ["Urbino", "The Conero coast", "Small hill towns"],
-        "it": ["Urbino", "La riviera del Conero", "Piccoli borghi in collina"]
+        "en": [
+          "Urbino",
+          "The Conero coast",
+          "Small hill towns"
+        ],
+        "it": [
+          "Urbino",
+          "La riviera del Conero",
+          "Piccoli borghi in collina"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "gargano-vieste",
-      "title": { "en": "Gargano & Vieste", "it": "Gargano e Vieste" },
+      "title": {
+        "en": "Gargano & Vieste",
+        "it": "Gargano e Vieste"
+      },
       "region": "Puglia",
       "area": "south",
       "arrive": "2028-10-16",
       "depart": "2028-10-18",
       "status": "planned",
       "published": true,
-      "points": [[41.708, 15.959], [41.8826, 16.1772]],
+      "points": [
+        [
+          41.708,
+          15.959
+        ],
+        [
+          41.8826,
+          16.1772
+        ]
+      ],
       "description": {
         "en": "The spur of the boot: forest roads, white cliffs and the sea at Vieste.",
         "it": "Lo sperone d'Italia: strade nella foresta, scogliere bianche e il mare di Vieste."
       },
       "explore": {
-        "en": ["The Foresta Umbra", "The coast road to Vieste"],
-        "it": ["La Foresta Umbra", "La litoranea fino a Vieste"]
+        "en": [
+          "The Foresta Umbra",
+          "The coast road to Vieste"
+        ],
+        "it": [
+          "La Foresta Umbra",
+          "La litoranea fino a Vieste"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "bari-salento",
-      "title": { "en": "Bari & Salento", "it": "Bari e Salento" },
+      "title": {
+        "en": "Bari & Salento",
+        "it": "Bari e Salento"
+      },
       "region": "Puglia",
       "area": "south",
       "arrive": "2028-10-19",
       "depart": "2028-10-22",
       "status": "planned",
       "published": true,
-      "points": [[41.1171, 16.8719], [40.3515, 18.175], [39.7966, 18.3586]],
+      "points": [
+        [
+          41.1171,
+          16.8719
+        ],
+        [
+          40.3515,
+          18.175
+        ],
+        [
+          39.7966,
+          18.3586
+        ]
+      ],
       "description": {
         "en": "Bari's old town, then all the way down the heel to where the two seas meet.",
         "it": "Bari vecchia, poi giù per tutto il tacco fino a dove si incontrano i due mari."
       },
       "explore": {
-        "en": ["Orecchiette in Bari vecchia", "Lecce", "Santa Maria di Leuca"],
-        "it": ["Le orecchiette di Bari vecchia", "Lecce", "Santa Maria di Leuca"]
+        "en": [
+          "Orecchiette in Bari vecchia",
+          "Lecce",
+          "Santa Maria di Leuca"
+        ],
+        "it": [
+          "Le orecchiette di Bari vecchia",
+          "Lecce",
+          "Santa Maria di Leuca"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "matera",
-      "title": { "en": "Matera", "it": "Matera" },
+      "title": {
+        "en": "Matera",
+        "it": "Matera"
+      },
       "region": "Basilicata",
       "area": "south",
       "arrive": "2028-10-23",
       "depart": "2028-10-23",
       "status": "planned",
       "published": true,
-      "points": [[40.6664, 16.6043]],
+      "points": [
+        [
+          40.6664,
+          16.6043
+        ]
+      ],
       "description": {
         "en": "One night among the Sassi.",
         "it": "Una notte tra i Sassi."
       },
       "explore": {
-        "en": ["The Sassi at dusk"],
-        "it": ["I Sassi al tramonto"]
+        "en": [
+          "The Sassi at dusk"
+        ],
+        "it": [
+          "I Sassi al tramonto"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "dasa",
-      "title": { "en": "Dasà", "it": "Dasà" },
+      "title": {
+        "en": "Dasà",
+        "it": "Dasà"
+      },
       "region": "Calabria",
       "area": "south",
       "arrive": "2028-10-24",
       "depart": "2028-10-26",
       "status": "planned",
       "published": true,
-      "points": [[38.5647, 16.1997]],
+      "points": [
+        [
+          38.5647,
+          16.1997
+        ]
+      ],
       "description": {
         "en": "A few days in the Calabrian hills with friends.",
         "it": "Qualche giorno tra le colline calabresi con gli amici."
       },
       "explore": {
-        "en": ["Time with friends", "Calabrian cooking"],
-        "it": ["Tempo con gli amici", "La cucina calabrese"]
+        "en": [
+          "Time with friends",
+          "Calabrian cooking"
+        ],
+        "it": [
+          "Tempo con gli amici",
+          "La cucina calabrese"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
-      "suggestions": []
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
+      "suggestions": [
+        {
+          "name": "Pasta Grammar",
+          "note": {
+            "en": "Harper & Eva",
+            "it": "Harper & Eva"
+          },
+          "link": "https://maps.app.goo.gl/ztGn6C8zhQX5o7aj7"
+        }
+      ]
     },
     {
       "id": "sicilia",
-      "title": { "en": "Sicily", "it": "Sicilia" },
+      "title": {
+        "en": "Sicily",
+        "it": "Sicilia"
+      },
       "region": "Sicilia",
       "area": "islands",
       "arrive": "2028-10-27",
       "depart": "2028-11-02",
       "status": "planned",
       "published": true,
-      "points": [[38.1938, 15.554], [37.8516, 15.2853], [37.0755, 15.2866], [37.3111, 13.5765], [38.1157, 13.3615], [38.0386, 14.023], [38.1938, 15.554]],
+      "points": [
+        [
+          38.1938,
+          15.554
+        ],
+        [
+          37.8516,
+          15.2853
+        ],
+        [
+          37.0755,
+          15.2866
+        ],
+        [
+          37.3111,
+          13.5765
+        ],
+        [
+          38.1157,
+          13.3615
+        ],
+        [
+          38.0386,
+          14.023
+        ],
+        [
+          38.1938,
+          15.554
+        ]
+      ],
       "description": {
         "en": "A week on the island. The ferry from Villa San Giovanni, then a loop still to be decided. Tell me where I shouldn't miss.",
         "it": "Una settimana sull'isola. Il traghetto da Villa San Giovanni, poi un giro ancora da decidere. Ditemi cosa non devo perdere."
       },
       "explore": {
-        "en": ["Taormina and Etna", "Siracusa", "Palermo street food"],
-        "it": ["Taormina e l'Etna", "Siracusa", "Lo street food di Palermo"]
+        "en": [
+          "Taormina and Etna",
+          "Siracusa",
+          "Palermo street food"
+        ],
+        "it": [
+          "Taormina e l'Etna",
+          "Siracusa",
+          "Lo street food di Palermo"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "tropea",
-      "title": { "en": "Tropea", "it": "Tropea" },
+      "title": {
+        "en": "Tropea",
+        "it": "Tropea"
+      },
       "region": "Calabria",
       "area": "south",
       "arrive": "2028-11-03",
       "depart": "2028-11-03",
       "status": "planned",
       "published": true,
-      "points": [[38.6773, 15.8984]],
+      "points": [
+        [
+          38.6773,
+          15.8984
+        ]
+      ],
       "description": {
         "en": "Back on the mainland: the town on the cliff above the Tyrrhenian.",
         "it": "Di nuovo sul continente: il paese sulla rupe sopra il Tirreno."
       },
       "explore": {
-        "en": ["Sunset from the old town", "Red onions of Tropea"],
-        "it": ["Il tramonto dal centro storico", "La cipolla rossa di Tropea"]
+        "en": [
+          "Sunset from the old town",
+          "Red onions of Tropea"
+        ],
+        "it": [
+          "Il tramonto dal centro storico",
+          "La cipolla rossa di Tropea"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "maratea",
-      "title": { "en": "Maratea", "it": "Maratea" },
+      "title": {
+        "en": "Maratea",
+        "it": "Maratea"
+      },
       "region": "Basilicata",
       "area": "south",
       "arrive": "2028-11-04",
       "depart": "2028-11-04",
       "status": "planned",
       "published": true,
-      "points": [[39.993, 15.7169]],
+      "points": [
+        [
+          39.993,
+          15.7169
+        ]
+      ],
       "description": {
         "en": "Basilicata's short stretch of Tyrrhenian coast, and one of its best roads.",
         "it": "Il breve tratto di Tirreno della Basilicata, e una delle sue strade più belle."
       },
       "explore": {
-        "en": ["The coast road", "The Redentore statue"],
-        "it": ["La litoranea", "La statua del Redentore"]
+        "en": [
+          "The coast road",
+          "The Redentore statue"
+        ],
+        "it": [
+          "La litoranea",
+          "La statua del Redentore"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "cilento-amalfi",
-      "title": { "en": "Cilento & the Amalfi Coast", "it": "Cilento e Costiera Amalfitana" },
+      "title": {
+        "en": "Cilento & the Amalfi Coast",
+        "it": "Cilento e Costiera Amalfitana"
+      },
       "region": "Campania",
       "area": "south",
       "arrive": "2028-11-05",
       "depart": "2028-11-06",
       "status": "planned",
       "published": true,
-      "points": [[40.4219, 15.005], [40.634, 14.6027]],
+      "points": [
+        [
+          40.4219,
+          15.005
+        ],
+        [
+          40.634,
+          14.6027
+        ]
+      ],
       "description": {
         "en": "The quiet Cilento coast first, then the famous road along the Costiera, out of season.",
         "it": "Prima la costa tranquilla del Cilento, poi la famosa strada della Costiera, fuori stagione."
       },
       "explore": {
-        "en": ["The temples at Paestum", "Mozzarella di bufala", "The Amalfi coast road"],
-        "it": ["I templi di Paestum", "La mozzarella di bufala", "La strada della Costiera"]
+        "en": [
+          "The temples at Paestum",
+          "Mozzarella di bufala",
+          "The Amalfi coast road"
+        ],
+        "it": [
+          "I templi di Paestum",
+          "La mozzarella di bufala",
+          "La strada della Costiera"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "roma",
-      "title": { "en": "Rome", "it": "Roma" },
+      "title": {
+        "en": "Rome",
+        "it": "Roma"
+      },
       "region": "Lazio",
       "area": "centre",
       "arrive": "2028-11-07",
       "depart": "2028-11-10",
       "status": "planned",
       "published": true,
-      "points": [[41.9028, 12.4964]],
+      "points": [
+        [
+          41.9028,
+          12.4964
+        ]
+      ],
       "description": {
         "en": "Back to the city where I grew up. Four days of old neighborhoods, old friends and good food.",
         "it": "Torno nella città dove sono cresciuto. Quattro giorni tra vecchi quartieri, vecchi amici e buona cucina."
       },
       "explore": {
-        "en": ["My childhood neighborhood", "Friends in Rome", "Carbonara, cacio e pepe, amatriciana"],
-        "it": ["Il quartiere della mia infanzia", "Gli amici di Roma", "Carbonara, cacio e pepe, amatriciana"]
+        "en": [
+          "My childhood neighborhood",
+          "Friends in Rome",
+          "Carbonara, cacio e pepe, amatriciana"
+        ],
+        "it": [
+          "Il quartiere della mia infanzia",
+          "Gli amici di Roma",
+          "Carbonara, cacio e pepe, amatriciana"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "toscana",
-      "title": { "en": "Tuscany", "it": "Toscana" },
+      "title": {
+        "en": "Tuscany",
+        "it": "Toscana"
+      },
       "region": "Toscana",
       "area": "centre",
       "arrive": "2028-11-11",
       "depart": "2028-11-12",
       "status": "planned",
       "published": true,
-      "points": [[43.0766, 11.6787], [43.3188, 11.3308]],
+      "points": [
+        [
+          43.0766,
+          11.6787
+        ],
+        [
+          43.3188,
+          11.3308
+        ]
+      ],
       "description": {
         "en": "Two days of cypress-lined roads heading north.",
         "it": "Due giorni di strade tra i cipressi, verso nord."
       },
       "explore": {
-        "en": ["Val d'Orcia", "Siena"],
-        "it": ["La Val d'Orcia", "Siena"]
+        "en": [
+          "Val d'Orcia",
+          "Siena"
+        ],
+        "it": [
+          "La Val d'Orcia",
+          "Siena"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "liguria",
-      "title": { "en": "Liguria", "it": "Liguria" },
+      "title": {
+        "en": "Liguria",
+        "it": "Liguria"
+      },
       "region": "Liguria",
       "area": "north",
       "arrive": "2028-11-13",
       "depart": "2028-11-13",
       "status": "planned",
       "published": true,
-      "points": [[44.135, 9.6847], [44.4056, 8.9463]],
+      "points": [
+        [
+          44.135,
+          9.6847
+        ],
+        [
+          44.4056,
+          8.9463
+        ]
+      ],
       "description": {
         "en": "One last day by the sea before turning inland.",
         "it": "Un ultimo giorno sul mare prima di tornare verso l'interno."
       },
       "explore": {
-        "en": ["Focaccia", "Pesto where it was born"],
-        "it": ["La focaccia", "Il pesto dove è nato"]
+        "en": [
+          "Focaccia",
+          "Pesto where it was born"
+        ],
+        "it": [
+          "La focaccia",
+          "Il pesto dove è nato"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     },
     {
       "id": "milano-end",
-      "title": { "en": "Milano, and home", "it": "Milano, e poi a casa" },
+      "title": {
+        "en": "Milano, and home",
+        "it": "Milano, e poi a casa"
+      },
       "region": "Lombardia",
       "area": "north",
       "arrive": "2028-11-14",
       "depart": "2028-11-15",
       "status": "planned",
       "published": true,
-      "points": [[45.4642, 9.19]],
+      "points": [
+        [
+          45.4642,
+          9.19
+        ]
+      ],
       "description": {
         "en": "The loop closes where it began. Return the bike, one last dinner, and the flight home on November 15.",
         "it": "Il giro si chiude dove è cominciato. Riconsegno la moto, un'ultima cena e il volo di ritorno il 15 novembre."
       },
       "explore": {
-        "en": ["Returning the bike", "A last dinner"],
-        "it": ["Riconsegna della moto", "L'ultima cena"]
+        "en": [
+          "Returning the bike",
+          "A last dinner"
+        ],
+        "it": [
+          "Riconsegna della moto",
+          "L'ultima cena"
+        ]
       },
       "photo": "",
-      "photoAlt": { "en": "", "it": "" },
+      "photoAlt": {
+        "en": "",
+        "it": ""
+      },
       "suggestions": []
     }
   ]
