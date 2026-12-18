@@ -16,9 +16,9 @@
 
   "_tiles_help": "The three photo tiles under the intro on the home page. image = a filename in italia/content/photos/ (leave empty for the illustrated placeholder).",
   "tiles": {
-    "route":   { "image": "", "alt": { "en": "", "it": "" } },
-    "host":    { "image": "", "alt": { "en": "", "it": "" } },
-    "journal": { "image": "", "alt": { "en": "", "it": "" } }
+    "route":   { "image": "giro-route.png", "alt": { "en": "A mountain road winding through the Dolomites", "it": "Una strada di montagna tra le Dolomiti" } },
+    "host":    { "image": "giro-host.png", "alt": { "en": "Friends sharing a long dinner table in an Italian village", "it": "Amici a una lunga tavolata in un paese italiano" } },
+    "journal": { "image": "giro-journal.png", "alt": { "en": "An espresso, a map of Italy and a notebook", "it": "Un espresso, una carta d'Italia e un taccuino" } }
   },
 
   "_phase_help": "planning = countdown before departure | traveling = journey progress | completed = final diary and statistics",
@@ -38,8 +38,8 @@
     "yoinkLink": true
   },
 
-  "heroImage": "",
-  "heroImageAlt": { "en": "", "it": "" },
+  "heroImage": "giro-hero.png",
+  "heroImageAlt": { "en": "A motorcycle on a coast road above the Italian sea", "it": "Una moto su una strada costiera sopra il mare italiano" },
 
   "social": [
     { "label": "Yoink Adventures", "url": "https://yoinkadventures.com" }

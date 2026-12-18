@@ -183,7 +183,7 @@ export async function buildItalia({ root, command = 'build' }) {
     const a = L(alt);
     const src = (w) => `${BASE}/photos/${p.stem}-${w}.jpg`;
     const h = Math.round((p.h * 800) / p.w);
-    return `<img${cls ? ` class="${cls}"` : ''} src="${src(800)}" srcset="${src(800)} 800w, ${src(1600)} 1600w" sizes="${sizes}" width="800" height="${h}" alt="${esc(a.en)}"${a.it !== a.en ? ` data-alt-it="${esc(a.it)}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />`;
+    return `<img${cls ? ` class="${cls}"` : ''} src="${src(800)}" srcset="${src(800)} ${Math.min(800, p.w)}w, ${src(1600)} ${p.w}w" sizes="${sizes}" width="800" height="${h}" alt="${esc(a.en)}"${a.it !== a.en ? ` data-alt-it="${esc(a.it)}"` : ''}${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async" />`;
   }
   const ogFor = (name) => { const p = photo(name); return p ? `${SITE}${BASE}/photos/${p.stem}-1600.jpg` : `${SITE}${BASE}/og.jpg`; };
 
