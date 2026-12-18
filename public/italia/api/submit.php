@@ -175,9 +175,9 @@ switch ($form) {
         break;
 
     case 'unsubscribe':
-        $data = ['email' => $email];
+        $data = ['email' => $email, 'delete_all' => clean('delete_all', 3) === 'yes'];
         if (!$emailOk) $bad[] = 'email';
-        $subject = "UNSUBSCRIBE: {$email}";
+        $subject = ($data['delete_all'] ? 'DELETE ALL DATA + UNSUBSCRIBE: ' : 'UNSUBSCRIBE: ') . $email;
         break;
 
     default:

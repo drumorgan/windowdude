@@ -71,6 +71,15 @@ const STATUS = {
   visited: { en: 'Visited', it: 'Visitato' },
   skipped: { en: 'Skipped', it: 'Saltato' },
 };
+// Who I'll see at a stop (anonymous: never names or addresses; see content README)
+const MEETUPS = {
+  stay: { en: 'Staying with', it: 'Ospite di' },
+  dinner: { en: 'Dinner with', it: 'Cena con' },
+  coffee: { en: 'Coffee with', it: 'Caffè con' },
+  tour: { en: 'Showing me around:', it: 'Mi fa da guida:' },
+  ride: { en: 'Riding with', it: 'In moto con' },
+  meet: { en: 'Meeting', it: 'Incontro con' },
+};
 const AREAS = {
   north: { en: 'The North', it: 'Il Nord' },
   centre: { en: 'Central Italy', it: 'Il Centro' },
@@ -309,7 +318,7 @@ ${body}
         <p class="g-footer-brand">Giro Vagabondo · <span lang="it">${esc(L(S.tagline).it)}</span></p>
         <p>${t('Every date and stop is provisional until I ride it.', 'Date e tappe sono provvisorie finché non le percorro.')}</p>
         <ul class="g-footer-links">${NAV.map(([k, en, it]) => `<li><a href="${BASE}/${k}/">${t(en, it)}</a></li>`).join('')}<li><a href="${BASE}/diario/feed.xml">RSS</a></li></ul>
-        <p class="g-footer-small"><a href="/">← Window Dude</a> · <a href="/privacy-policy/">${t('Privacy', 'Privacy')}</a> · <span class="build-stamp">Build ${BUILD_TIME}</span></p>
+        <p class="g-footer-small"><a href="/">← Window Dude</a> · <a href="${BASE}/privacy/">${t('Privacy', 'Privacy')}</a> · <span class="build-stamp">Build ${BUILD_TIME}</span></p>
       </div>
     </footer>
     <script type="module" src="/src/italia/italia.js"></script>
@@ -330,10 +339,11 @@ ${body}
     const visual = photoHtml || `<div class="g-stop-poster g-area--${esc(s.area || 'north')}" aria-hidden="true"><span>${esc(L(s.title).it)}</span></div>`;
     if (!full) return `<a class="g-stop-mini" href="${BASE}/percorso/#${esc(s.id)}">
         <div class="g-stop-mini-visual">${visual}</div>
-        <div class="g-stop-mini-text"><span class="g-stop-num">${s.n}</span><h3>${tx(s.title)}</h3><p>${dateRange(s)} · ${esc(s.region)}</p></div>
+        <div class="g-stop-mini-text"><span class="g-stop-num">${s.n}</span>${(s.meetups || []).length ? ` <span class="g-meet-badge">${t('Friends here', 'Amici qui')}</span>` : ''}<h3>${tx(s.title)}</h3><p>${dateRange(s)} · ${esc(s.region)}</p></div>
       </a>`;
     const ex = L(s.explore && { en: (s.explore.en || []).map(esc).join('</li><li>'), it: (s.explore.it || s.explore.en || []).map(esc).join('</li><li>') });
     const sugg = (s.suggestions || []).filter((x) => x && x.name);
+    const meet = (s.meetups || []).filter((m) => m && m.note);
     return `<article class="g-stop" id="${esc(s.id)}" data-area="${esc(s.area || '')}" data-n="${s.n}">
         <div class="g-stop-visual">${visual}</div>
         <div class="g-stop-body">
@@ -342,6 +352,7 @@ ${body}
           <p class="g-stop-when">${dateRange(s)} · ${esc(s.region)}</p>
           ${tx(s.description, 'p')}
           ${ex.en ? `<div class="g-stop-explore"><h4>${t('Things I might explore', 'Cosa potrei scoprire')}</h4>${t(`<ul><li>${ex.en}</li></ul>`, `<ul><li>${ex.it}</li></ul>`, 'div')}</div>` : ''}
+          ${meet.length ? `<div class="g-stop-meet"><h4>${t("Who I'll see", 'Chi incontrerò')}</h4><ul>${meet.map((m) => `<li><span class="g-meet-type">${tx(MEETUPS[m.type] || MEETUPS.meet)}</span> ${tx(m.note)}</li>`).join('')}</ul></div>` : ''}
           ${sugg.length ? `<div class="g-stop-sugg"><h4>${t('Suggested by friends', 'Consigliati dagli amici')}</h4><ul>${sugg.map((x) => `<li><strong>${esc(x.name)}</strong>${x.note ? ` — ${tx(x.note)}` : ''}${x.by ? ` <span class="g-muted">(${esc(x.by)})</span>` : ''}</li>`).join('')}</ul></div>` : ''}
           <div class="g-stop-actions">
             <button type="button" class="g-btn g-btn--small g-btn--ghost" data-fly="${esc(s.id)}">${t('Show on map', 'Mostra sulla mappa')}</button>
@@ -380,6 +391,7 @@ ${body}
           <input type="hidden" name="lang" value="en" />
           <div class="g-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <button class="g-btn g-btn--primary g-btn--wide" type="submit"><span class="g-btn-label">${t(submitEn, submitIt)}</span><span class="g-btn-busy" hidden>${t('Sending…', 'Invio in corso…')}</span></button>
+          <p class="g-hint g-form-privacy">${t(`How I handle what you send: <a href="${BASE}/privacy/">privacy</a>.`, `Come tratto quello che inviate: <a href="${BASE}/privacy/">privacy</a>.`)}</p>
           <div class="g-form-status" role="status" aria-live="polite" tabindex="-1"></div>`;
   const field = (name, en, it, input, { hintEn = '', hintIt = '', req = false } = {}) => `
           <div class="g-field" data-field="${name}">
@@ -681,12 +693,93 @@ ${body}
       </section>
       <section class="g-section" id="unsubscribe">
         <div class="g-wrap g-form-wrap">
-          <h2>${t('Unsubscribe', 'Cancellati')}</h2>
+          <h2>${t('Unsubscribe or delete my data', 'Cancellati o elimina i miei dati')}</h2>
           ${t("Enter the address you signed up with and I'll remove it from the list. You can also simply reply \"unsubscribe\" to any update.", 'Inserite l\'indirizzo con cui vi siete iscritti e lo toglierò dalla lista. Potete anche rispondere "cancellami" a qualsiasi aggiornamento.', 'p')}
           <form class="g-form g-form--inline" method="post" action="${BASE}/api/submit.php" data-giro-form novalidate>
             ${field('email', 'Email', 'Email', `<input id="f-unsub-email" name="email" type="email" autocomplete="email" maxlength="200" required />`, { req: true }).replace('for="f-email"', 'for="f-unsub-email"')}
-            ${formTail('unsubscribe', 'Unsubscribe', 'Cancellami')}
+            <div class="g-field g-check" data-field="delete_all">
+              <input type="checkbox" id="f-delete-all" name="delete_all" value="yes" />
+              <label for="f-delete-all">${t('Also delete everything else I sent (hosting offers, suggestions).', 'Elimina anche tutto il resto che ho inviato (offerte di ospitalità, consigli).')}</label>
+            </div>
+            ${formTail('unsubscribe', 'Send', 'Invia')}
           </form>
+        </div>
+      </section>`,
+  }));
+
+  // PRIVACY -----------------------------------------------------------------
+  const pv = (en, it) => t(en, it, 'div');
+  write('privacy/index.html', layout({
+    path: `${BASE}/privacy/`, section: 'privacy',
+    title: 'Privacy — how Giro Vagabondo handles your details',
+    titleIt: 'Privacy — come Giro Vagabondo tratta i vostri dati',
+    description: 'What the Giro Vagabondo forms collect, why, where it is kept, who sees it, and how to have it deleted. Plain language, in English and Italian.',
+    body: `      <section class="g-page-head">
+        <div class="g-wrap g-prose">
+          <p class="g-eyebrow">Privacy</p>
+          <h1>${t('Your details, plainly', 'I vostri dati, in parole semplici')}</h1>
+          ${t('This is a personal travel site, not a business. Here is exactly what happens to what you send me.', 'Questo è un sito di viaggio personale, non un\'attività commerciale. Ecco esattamente cosa succede a quello che mi inviate.', 'p', 'g-lead')}
+        </div>
+      </section>
+      <section class="g-section g-section--tight">
+        <div class="g-wrap g-prose g-md">
+          ${pv(`
+            <h2>Who I am</h2>
+            <p>Dru Morgan, Los Angeles, California. I run this site myself, as part of <a href="/">windowdude.com</a>.</p>
+            <h2>What I collect</h2>
+            <ul>
+              <li><strong>Host Me:</strong> your name, email, town and region, what you could offer, dates, number of nights, Wi-Fi, motorcycle parking, and your message.</li>
+              <li><strong>Suggest a Stop:</strong> the place, its town and region, type, your description, an optional Google Maps link, your name, an optional email, and whether I may show your first name.</li>
+              <li><strong>Follow:</strong> your email, an optional name, and the language you prefer.</li>
+              <li><strong>Unsubscribe:</strong> your email.</li>
+            </ul>
+            <p>With each message I also record the date and the language of the page. To limit spam, the server keeps a one-way scrambled code made from your internet address for up to an hour; it is not your address itself and I can't read it.</p>
+            <h2>Why</h2>
+            <p>Only to plan this trip: to reply to you, to arrange meeting up, to consider your suggestions, and, if you follow along, to send occasional updates. Nothing is used for advertising.</p>
+            <h2>What is public</h2>
+            <p><strong>Nothing you send is published automatically.</strong> Your name, email, phone and address are never shown. On the route page I may describe a meetup anonymously, for example "dinner with a local family". A suggestion I add to the route shows only the place, plus your first name if you ticked that box.</p>
+            <h2>Where it is kept and who sees it</h2>
+            <p>Each message is emailed to my personal Gmail account and saved in a private file on this website's server (InMotion Hosting, in the United States), outside the public part of the site. Only I can see it. I don't sell, rent or share it with anyone.</p>
+            <h2>How long</h2>
+            <p>Until the trip is over and the thank-yous are sent. I will delete it by the end of 2029. Follower emails are kept until you unsubscribe.</p>
+            <h2>Your choices</h2>
+            <p>To stop updates, or to have everything you sent deleted, use the <a href="${BASE}/segui/#unsubscribe">unsubscribe form</a> (tick "also delete everything else"), or simply reply to any email from me. I'll do it promptly and confirm by email.</p>
+            <h2>The website itself</h2>
+            <ul>
+              <li>No analytics, no advertising trackers, no cookies.</li>
+              <li>Your language choice (EN/IT) is remembered in your own browser only.</li>
+              <li>The route map is provided by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Maps</a> (or, as a backup, <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap</a>). When the map loads, your browser contacts them directly, under their own privacy policies.</li>
+              <li>Fonts and photos are served from this site; nothing else is loaded from third parties.</li>
+            </ul>
+            <p class="g-muted">Last updated: December 2026.</p>`, `
+            <h2>Chi sono</h2>
+            <p>Dru Morgan, Los Angeles, California. Gestisco personalmente questo sito, che fa parte di <a href="/">windowdude.com</a>.</p>
+            <h2>Cosa raccolgo</h2>
+            <ul>
+              <li><strong>Ospitami:</strong> nome, email, paese e regione, cosa potreste offrire, date, numero di notti, Wi-Fi, parcheggio per la moto e il vostro messaggio.</li>
+              <li><strong>Consigliami un posto:</strong> il posto, paese e regione, il tipo, la vostra descrizione, un link facoltativo a Google Maps, il vostro nome, un'email facoltativa e se posso mostrare il vostro nome.</li>
+              <li><strong>Segui il viaggio:</strong> la vostra email, un nome facoltativo e la lingua preferita.</li>
+              <li><strong>Cancellazione:</strong> la vostra email.</li>
+            </ul>
+            <p>Con ogni messaggio registro anche la data e la lingua della pagina. Per limitare lo spam, il server conserva per al massimo un'ora un codice cifrato in modo irreversibile ricavato dal vostro indirizzo internet: non è il vostro indirizzo e non posso leggerlo.</p>
+            <h2>Perché</h2>
+            <p>Solo per organizzare questo viaggio: per rispondervi, per organizzare un incontro, per valutare i vostri consigli e, se seguite il viaggio, per inviarvi aggiornamenti ogni tanto. Niente viene usato per pubblicità.</p>
+            <h2>Cosa è pubblico</h2>
+            <p><strong>Niente di quello che inviate viene pubblicato automaticamente.</strong> Nome, email, telefono e indirizzo non vengono mai mostrati. Nella pagina del percorso posso descrivere un incontro in forma anonima, per esempio "cena con una famiglia del posto". Un consiglio che aggiungo al percorso mostra solo il posto, e il vostro nome se avete spuntato la casella.</p>
+            <h2>Dove sono conservati e chi li vede</h2>
+            <p>Ogni messaggio arriva via email al mio account Gmail personale e viene salvato in un file privato sul server di questo sito (InMotion Hosting, negli Stati Uniti), fuori dalla parte pubblica del sito. Solo io posso vederli. Non li vendo, non li affitto e non li condivido con nessuno.</p>
+            <h2>Per quanto tempo</h2>
+            <p>Fino alla fine del viaggio e dei ringraziamenti. Li eliminerò entro la fine del 2029. Le email di chi segue il viaggio restano finché non vi cancellate.</p>
+            <h2>Le vostre scelte</h2>
+            <p>Per non ricevere più aggiornamenti, o per far eliminare tutto quello che avete inviato, usate il <a href="${BASE}/segui/#unsubscribe">modulo di cancellazione</a> (spuntate "elimina anche tutto il resto"), oppure rispondete a qualsiasi mia email. Lo farò rapidamente e ve lo confermerò via email.</p>
+            <h2>Il sito</h2>
+            <ul>
+              <li>Nessuna statistica, nessun tracciamento pubblicitario, nessun cookie.</li>
+              <li>La lingua scelta (EN/IT) viene ricordata solo nel vostro browser.</li>
+              <li>La mappa del percorso è fornita da <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">Google Maps</a> (o, in alternativa, da <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OpenStreetMap</a>). Quando la mappa si carica, il vostro browser si collega direttamente a loro, secondo le loro informative sulla privacy.</li>
+              <li>Caratteri e foto sono serviti da questo sito; nient'altro viene caricato da terzi.</li>
+            </ul>
+            <p class="g-muted">Ultimo aggiornamento: dicembre 2026.</p>`)}
         </div>
       </section>`,
   }));
