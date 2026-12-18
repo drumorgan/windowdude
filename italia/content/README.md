@@ -105,8 +105,8 @@ The email address and limits are at the top of `public/italia/api/submit.php`.
 
 ## Map
 
-The route map uses **Google Maps** when a key is set, otherwise the free Leaflet /
-OpenStreetMap map. If Google fails or rejects the key, the page shows a notice and
+The route map uses **Google Maps** when a key is set, otherwise a backup Leaflet map
+with OpenStreetMap's own tiles (no key; the attribution in its corner is required). If Google fails or rejects the key, the page shows a notice and
 switches to the free map automatically.
 
 The key is **not** in this repo. It comes from GitHub at build time:
