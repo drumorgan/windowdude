@@ -128,7 +128,17 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [
+        {
+          "name": "Notte d’Oro, Ravenna",
+          "note": {
+            "en": "An October evening festival (2026: Oct 17), a few days after I pass through. Worth shifting the dates?",
+            "it": "Una festa serale a ottobre (2026: 17 ott), pochi giorni dopo il mio passaggio. Vale la pena spostare le date?"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/europes-most-fascinating-fall-festivals/"
+        }
+      ]
     },
     {
       "id": "marche",
@@ -535,7 +545,35 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [
+        {
+          "name": "Vietri sul Mare",
+          "note": {
+            "en": "The ceramics town, first stop coming up from Salerno",
+            "it": "Il paese della ceramica, prima tappa arrivando da Salerno"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/10-amalfi-coast-towns/"
+        },
+        {
+          "name": "Minori",
+          "note": {
+            "en": "A small harbor town known for its pastries and Roman villa ruins",
+            "it": "Un piccolo borgo sul porto, noto per i dolci e i resti di una villa romana"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/10-amalfi-coast-towns/"
+        },
+        {
+          "name": "Atrani",
+          "note": {
+            "en": "A tiny, quiet town a short walk from Amalfi",
+            "it": "Un paesino tranquillo a pochi passi da Amalfi"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/10-amalfi-coast-towns/"
+        }
+      ]
     },
     {
       "id": "roma",
@@ -621,7 +659,53 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [
+        {
+          "name": "Bagno Vignoni",
+          "note": {
+            "en": "A village square that is one big pool of Roman-era thermal water",
+            "it": "Una piazza che è un’unica vasca di acqua termale di epoca romana"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/italy-wine-regions/"
+        },
+        {
+          "name": "Montalcino",
+          "note": {
+            "en": "Brunello country: a hilltop fortress and wine bars",
+            "it": "Terra del Brunello: una fortezza in collina ed enoteche"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/italy-wine-regions/"
+        },
+        {
+          "name": "Montepulciano",
+          "note": {
+            "en": "Vino Nobile cellars under the town and a historic café",
+            "it": "Le cantine del Vino Nobile sotto il paese e un caffè storico"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/italy-wine-regions/"
+        },
+        {
+          "name": "Pienza",
+          "note": {
+            "en": "The Renaissance “ideal city”, home of pecorino",
+            "it": "La “città ideale” del Rinascimento, patria del pecorino"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/italy-wine-regions/"
+        },
+        {
+          "name": "Eurochocolate, Perugia",
+          "note": {
+            "en": "Chocolate festival in mid-November (2026: Nov 13–22). A short detour east if the 2028 dates line up",
+            "it": "Festival del cioccolato a metà novembre (2026: 13–22 nov). Una breve deviazione verso est se le date del 2028 coincidono"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/europes-most-fascinating-fall-festivals/"
+        }
+      ]
     },
     {
       "id": "liguria",
@@ -664,7 +748,17 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [
+        {
+          "name": "Alba White Truffle Fair",
+          "note": {
+            "en": "Runs October to early December: a detour through the Langhe vineyards on the way back to Milano",
+            "it": "Da ottobre a inizio dicembre: una deviazione tra i vigneti delle Langhe tornando verso Milano"
+          },
+          "by": "Spritzience",
+          "link": "https://spritzience.com/italy-wine-regions/"
+        }
+      ]
     },
     {
       "id": "milano-end",
