@@ -48,7 +48,7 @@ const vegasSwitch = {
 //   <!--if:KEY-->…<!--/if:KEY--> is kept only when VEGAS.KEY is filled in.
 // ---------------------------------------------------------------------------
 const VEGAS = {
-  phone: '', // e.g. '(702) 555-1234' — the 702 number
+  phone: '(702) 605-4020', // the 702 number (Dialpad)
   nvBusinessLicense: '', // Nevada State Business License number
   clarkCountyLicense: '', // Clark County / City of Las Vegas / Henderson business license number
   crewLead: '', // first name of the Vegas crew lead, e.g. 'Carlos'
