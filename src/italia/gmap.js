@@ -62,7 +62,7 @@ export async function createMap(el, route, { mode, lang, key, mapId, onAuthFail 
   const info = new InfoWindow();
   const popup = (s) => {
     const l = lang();
-    return `<div class="g-pop"><strong>${s.n}. ${esc(s.title[l])}</strong><br><span>${esc(s.dates[l])}${s.region ? ` · ${esc(s.region)}` : ''}</span><br><a href="#${esc(s.id)}">${l === 'it' ? 'Dettagli ↓' : 'Details ↓'}</a></div>`;
+    return `<div class="g-pop"><strong>${s.n}. ${esc(s.title[l])}</strong><br><span>${esc(s.dates[l])}${s.region ? ` · ${esc(s.region)}` : ''}</span><br><a href="#${esc(s.id)}">${l === 'it' ? 'Dettagli ↓' : 'Details ↓'}</a>${s.maps ? ` · <a href="${esc(s.maps)}" target="_blank" rel="noopener">Google Maps ↗</a>` : ''}</div>`;
   };
 
   // Milano is both start and end: one pin, shared by both stops

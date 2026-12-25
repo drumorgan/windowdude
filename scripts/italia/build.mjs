@@ -30,6 +30,32 @@ const t = (en, it = en, tag = 'span', cls = '') => {
 };
 /** Bilingual from content (escaped). */
 const tx = (v, tag = 'span', cls = '') => { const { en, it } = L(v); return t(esc(en), esc(it), tag, cls); };
+/** Google Maps search link (official Maps URLs format: no API key, no billing). */
+const mapsUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+/**
+ * Content text with links, everything else escaped:
+ *   [Comacchio](map)            → Google Maps for "Comacchio, Italy"
+ *   [Bari vecchia](map:Bari+Vecchia) → Google Maps for "Bari Vecchia, Italy"
+ *   [Pasta Grammar](https://…)  → ordinary link (new tab)
+ */
+function richText(str) {
+  const re = /\[([^\]]+)\]\((map(?::[^)\s]+)?|https:\/\/[^)\s]+)\)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(String(str ?? '')))) {
+    out += esc(str.slice(last, m.index));
+    const [, text, target] = m;
+    if (target.startsWith('map')) {
+      const q = target.length > 3 ? target.slice(4).replace(/\+/g, ' ') : text;
+      out += `<a class="g-maplink" href="${esc(mapsUrl(`${q}, Italy`))}" target="_blank" rel="noopener" title="Google Maps">${esc(text)}</a>`;
+    } else {
+      out += `<a href="${esc(target)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+    }
+    last = m.index + m[0].length;
+  }
+  return out + esc(String(str ?? '').slice(last));
+}
+/** Bilingual rich text. */
+const tr = (v, tag = 'span', cls = '') => { const { en, it } = L(v); return t(richText(en), richText(it), tag, cls); };
 const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 const plain = (md) => md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#*_>`]/g, '').replace(/\s+/g, ' ').trim();
 
@@ -222,11 +248,14 @@ export async function buildItalia({ root, command = 'build' }) {
   const ids = new Set();
   for (const s of stops) { if (ids.has(s.id)) throw new Error(`itinerary.json: two stops share the id "${s.id}"`); ids.add(s.id); }
 
+  // "Open in Google Maps" for a stop: its mapQuery, or its English title
+  const stopMaps = (st) => mapsUrl(`${st.mapQuery || L(st.title).en}, Italy`);
   // Public map data: approximate town-level points only
   const routeData = stops.map((s) => ({
     id: s.id, n: s.n, status: s.status, points: s.points || [], area: s.area || '',
     title: L(s.title), region: s.region || '', arrive: s.arrive, depart: s.depart || s.arrive,
     dates: { en: fmtRange(s.arrive, s.depart, 'en'), it: fmtRange(s.arrive, s.depart, 'it') },
+    maps: stopMaps(s),
   }));
 
   // --- posts ----------------------------------------------------------------
@@ -341,7 +370,7 @@ ${body}
         <div class="g-stop-mini-visual">${visual}</div>
         <div class="g-stop-mini-text"><span class="g-stop-num">${s.n}</span>${(s.meetups || []).length ? ` <span class="g-meet-badge">${t('Friends here', 'Amici qui')}</span>` : ''}<h3>${tx(s.title)}</h3><p>${dateRange(s)} · ${esc(s.region)}</p></div>
       </a>`;
-    const ex = L(s.explore && { en: (s.explore.en || []).map(esc).join('</li><li>'), it: (s.explore.it || s.explore.en || []).map(esc).join('</li><li>') });
+    const ex = L(s.explore && { en: (s.explore.en || []).map(richText).join('</li><li>'), it: (s.explore.it || s.explore.en || []).map(richText).join('</li><li>') });
     const sugg = (s.suggestions || []).filter((x) => x && x.name);
     const meet = (s.meetups || []).filter((m) => m && m.note);
     return `<article class="g-stop" id="${esc(s.id)}" data-area="${esc(s.area || '')}" data-n="${s.n}">
@@ -350,12 +379,13 @@ ${body}
           <div class="g-stop-meta"><span class="g-stop-num">${s.n}</span>${statusBadge(s.status)}</div>
           <h3>${tx(s.title)}</h3>
           <p class="g-stop-when">${dateRange(s)} · ${esc(s.region)}</p>
-          ${(() => { const d = L(s.description); return t(md.parseInline(esc(d.en)), md.parseInline(esc(d.it)), 'p'); })()}
+          ${tr(s.description, 'p')}
           ${ex.en ? `<div class="g-stop-explore"><h4>${t('Things I might explore', 'Cosa potrei scoprire')}</h4>${t(`<ul><li>${ex.en}</li></ul>`, `<ul><li>${ex.it}</li></ul>`, 'div')}</div>` : ''}
           ${meet.length ? `<div class="g-stop-meet"><h4>${t("Who I'll see", 'Chi incontrerò')}</h4><ul>${meet.map((m) => `<li><span class="g-meet-type">${tx(MEETUPS[m.type] || MEETUPS.meet)}</span> ${tx(m.note)}</li>`).join('')}</ul></div>` : ''}
-          ${sugg.length ? `<div class="g-stop-sugg"><h4>${t('Suggested by friends and fellow travelers', 'Consigliati da amici e altri viaggiatori')}</h4><ul>${sugg.map((x) => `<li><strong>${/^https:\/\//.test(x.link || '') ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : esc(x.name)}</strong>${x.note ? ` — ${tx(x.note)}` : ''}${x.by ? ` <span class="g-muted">(${esc(x.by)})</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+          ${sugg.length ? `<div class="g-stop-sugg"><h4>${t('Suggested by friends and fellow travelers', 'Consigliati da amici e altri viaggiatori')}</h4><ul>${sugg.map((x) => `<li><strong>${/^https:\/\//.test(x.link || '') ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.name)}</a>` : `<a class="g-maplink" href="${esc(mapsUrl(`${x.map || x.name}, Italy`))}" target="_blank" rel="noopener" title="Google Maps">${esc(x.name)}</a>`}</strong>${x.note ? ` — ${tx(x.note)}` : ''}${x.by ? ` <span class="g-muted">(${esc(x.by)})</span>` : ''}${/^https:\/\//.test(x.link || '') ? ` · <a class="g-maplink" href="${esc(mapsUrl(`${x.map || x.name}, Italy`))}" target="_blank" rel="noopener">${t('Map', 'Mappa')}</a>` : ''}</li>`).join('')}</ul></div>` : ''}
           <div class="g-stop-actions">
             <button type="button" class="g-btn g-btn--small g-btn--ghost" data-fly="${esc(s.id)}">${t('Show on map', 'Mostra sulla mappa')}</button>
+            <a class="g-btn g-btn--small g-btn--ghost" href="${esc(stopMaps(s))}" target="_blank" rel="noopener">${t('Google Maps ↗', 'Google Maps ↗')}</a>
             <a class="g-btn g-btn--small" href="${BASE}/consigliami/?stop=${encodeURIComponent(s.id)}#form">${t('Suggest a place nearby', 'Consigliami un posto qui')}</a>
           </div>
         </div>

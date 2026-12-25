@@ -202,6 +202,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.25rem 0; }
 .g-meet-type { font-weight: 700; color: var(--olive-deep); }
 .g-meet-badge { display: inline-block; margin-left: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--olive-deep); background: #e3e9cf; border-radius: 999px; padding: 2px 8px; vertical-align: middle; }
 .g-form-privacy { text-align: center; margin-top: 10px; }
+.g-maplink { text-decoration-style: dotted; text-decoration-thickness: 1.5px; }
+.g-maplink::after { content: ' ↗'; font-size: 0.8em; opacity: 0.7; }
 .g-stop-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 @media (min-width: 760px) {
   .g-stop { grid-template-columns: 300px 1fr; }

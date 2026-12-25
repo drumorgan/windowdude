@@ -64,6 +64,13 @@ Matera with these 3 photos"* or *"mark Gargano as visited"*.
   ```
   type: `stay` (Staying with) · `dinner` · `coffee` · `tour` (Showing me around) · `ride` · `meet`
   Tip: set the stop's `status` to `confirmed` when its plans are settled.
+- **Google Maps links.** In `description` and `explore` text, wrap a place name to link it:
+  `[Comacchio](map)` opens Google Maps for "Comacchio, Italy";
+  `[Bari vecchia](map:Bari+Vecchia)` searches for different words (use `+` for spaces).
+  Each stop also gets a "Google Maps" button, searching its `mapQuery` (or its English title if none):
+  `"mapQuery": "Pergine Valsugana"`. Suggestions without a `link` get a Maps link on their name
+  automatically; add `"map": "Perugia"` when the name isn't a place (e.g. a festival).
+  These are free links: no API key, no map-load charges.
 - **Reorder** stops by moving the whole `{ … }` block; numbers follow the order.
 - Keep points **approximate** (town level). Never a host's house.
 - To get coordinates: long-press a spot in Google Maps; the numbers it shows are `lat, lng`.
