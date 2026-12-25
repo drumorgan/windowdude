@@ -68,12 +68,12 @@
       },
       "explore": {
         "en": [
-          "Family places in Valsugana",
+          "Family places in [Valsugana](map)",
           "Dolomite passes",
           "A birthday dinner"
         ],
         "it": [
-          "I luoghi di famiglia in Valsugana",
+          "I luoghi di famiglia in [Valsugana](map)",
           "I passi dolomitici",
           "Una cena di compleanno"
         ]
@@ -83,7 +83,8 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [],
+      "mapQuery": "Pergine Valsugana"
     },
     {
       "id": "chioggia-ravenna",
@@ -113,14 +114,14 @@
       },
       "explore": {
         "en": [
-          "Chioggia's canals and fish market",
-          "Ravenna's mosaics",
-          "Comacchio: historic canals, bridges, fishing traditions and local eel dishes"
+          "[Chioggia](map)'s canals and fish market",
+          "[Ravenna](map)'s mosaics",
+          "[Comacchio](map): historic canals, bridges, fishing traditions and local eel dishes"
         ],
         "it": [
-          "I canali e il mercato del pesce di Chioggia",
-          "I mosaici di Ravenna",
-          "Comacchio: canali storici, ponti, tradizioni di pesca e piatti di anguilla"
+          "I canali e il mercato del pesce di [Chioggia](map)",
+          "I mosaici di [Ravenna](map)",
+          "[Comacchio](map): canali storici, ponti, tradizioni di pesca e piatti di anguilla"
         ]
       },
       "photo": "",
@@ -136,9 +137,11 @@
             "it": "Una festa serale a ottobre (2026: 17 ott), pochi giorni dopo il mio passaggio. Vale la pena spostare le date?"
           },
           "by": "Spritzience",
-          "link": "https://spritzience.com/europes-most-fascinating-fall-festivals/"
+          "link": "https://spritzience.com/europes-most-fascinating-fall-festivals/",
+          "map": "Ravenna"
         }
-      ]
+      ],
+      "mapQuery": "Chioggia"
     },
     {
       "id": "marche",
@@ -168,13 +171,13 @@
       },
       "explore": {
         "en": [
-          "Urbino",
-          "Sirolo: Adriatic beaches, white cliffs and the Riviera del Conero",
+          "[Urbino](map)",
+          "[Sirolo](map): Adriatic beaches, white cliffs and the Riviera del Conero",
           "Small hill towns"
         ],
         "it": [
-          "Urbino",
-          "Sirolo: spiagge adriatiche, scogliere bianche e la Riviera del Conero",
+          "[Urbino](map)",
+          "[Sirolo](map): spiagge adriatiche, scogliere bianche e la Riviera del Conero",
           "Piccoli borghi in collina"
         ]
       },
@@ -183,7 +186,8 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [],
+      "mapQuery": "Riviera del Conero"
     },
     {
       "id": "gargano-vieste",
@@ -213,14 +217,14 @@
       },
       "explore": {
         "en": [
-          "The Foresta Umbra",
-          "The coast road to Vieste",
-          "Peschici: a whitewashed seaside village and spectacular coastal roads through the Gargano"
+          "The [Foresta Umbra](map)",
+          "The coast road to [Vieste](map)",
+          "[Peschici](map): a whitewashed seaside village and spectacular coastal roads through the Gargano"
         ],
         "it": [
-          "La Foresta Umbra",
-          "La litoranea fino a Vieste",
-          "Peschici: un paese bianco sul mare e strade costiere spettacolari nel Gargano"
+          "La [Foresta Umbra](map)",
+          "La litoranea fino a [Vieste](map)",
+          "[Peschici](map): un paese bianco sul mare e strade costiere spettacolari nel Gargano"
         ]
       },
       "photo": "",
@@ -228,7 +232,8 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [],
+      "mapQuery": "Vieste"
     },
     {
       "id": "bari-salento",
@@ -262,16 +267,16 @@
       },
       "explore": {
         "en": [
-          "Orecchiette in Bari vecchia",
-          "Lecce",
-          "Santa Maria di Leuca",
-          "Specchia: a quiet medieval village in the heart of Salento"
+          "Orecchiette in [Bari vecchia](map:Bari+Vecchia)",
+          "[Lecce](map)",
+          "[Santa Maria di Leuca](map)",
+          "[Specchia](map): a quiet medieval village in the heart of Salento"
         ],
         "it": [
-          "Le orecchiette di Bari vecchia",
-          "Lecce",
-          "Santa Maria di Leuca",
-          "Specchia: un tranquillo borgo medievale nel cuore del Salento"
+          "Le orecchiette di [Bari vecchia](map:Bari+Vecchia)",
+          "[Lecce](map)",
+          "[Santa Maria di Leuca](map)",
+          "[Specchia](map): un tranquillo borgo medievale nel cuore del Salento"
         ]
       },
       "photo": "",
@@ -279,7 +284,8 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [],
+      "mapQuery": "Salento"
     },
     {
       "id": "matera",
@@ -305,10 +311,10 @@
       },
       "explore": {
         "en": [
-          "The Sassi at dusk"
+          "The [Sassi](map:Sassi+di+Matera) at dusk"
         ],
         "it": [
-          "I Sassi al tramonto"
+          "I [Sassi](map:Sassi+di+Matera) al tramonto"
         ]
       },
       "photo": "",
@@ -355,7 +361,8 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [],
+      "mapQuery": "Dasà, Vibo Valentia"
     },
     {
       "id": "sicilia",
@@ -405,16 +412,16 @@
       },
       "explore": {
         "en": [
-          "Taormina and Etna",
-          "Siracusa",
-          "Palermo street food",
-          "On the way to the ferry: Scilla and Chianalea, the fishing village with houses right on the water"
+          "[Taormina](map) and [Etna](map)",
+          "[Siracusa](map)",
+          "[Palermo](map) street food",
+          "On the way to the ferry: [Scilla and Chianalea](map:Chianalea+di+Scilla), the fishing village with houses right on the water"
         ],
         "it": [
-          "Taormina e l'Etna",
-          "Siracusa",
-          "Lo street food di Palermo",
-          "Verso il traghetto: Scilla e Chianalea, il borgo di pescatori con le case sull’acqua"
+          "[Taormina](map) e l'[Etna](map)",
+          "[Siracusa](map)",
+          "Lo street food di [Palermo](map)",
+          "Verso il traghetto: [Scilla e Chianalea](map:Chianalea+di+Scilla), il borgo di pescatori con le case sull’acqua"
         ]
       },
       "photo": "",
@@ -422,7 +429,8 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [],
+      "mapQuery": "Sicilia"
     },
     {
       "id": "tropea",
@@ -448,11 +456,11 @@
       },
       "explore": {
         "en": [
-          "Sunset from the old town",
+          "Sunset from the [old town](map:Tropea+centro+storico)",
           "Red onions of Tropea"
         ],
         "it": [
-          "Il tramonto dal centro storico",
+          "Il tramonto dal [centro storico](map:Tropea+centro+storico)",
           "La cipolla rossa di Tropea"
         ]
       },
@@ -488,11 +496,11 @@
       "explore": {
         "en": [
           "The coast road",
-          "The Redentore statue"
+          "The [Redentore statue](map:Cristo+Redentore+Maratea)"
         ],
         "it": [
           "La litoranea",
-          "La statua del Redentore"
+          "La [statua del Redentore](map:Cristo+Redentore+Maratea)"
         ]
       },
       "photo": "",
@@ -530,14 +538,14 @@
       },
       "explore": {
         "en": [
-          "The temples at Paestum",
+          "The [temples at Paestum](map:Paestum)",
           "Mozzarella di bufala",
-          "The Amalfi coast road"
+          "The [Amalfi coast road](map:Costiera+Amalfitana)"
         ],
         "it": [
-          "I templi di Paestum",
+          "I [templi di Paestum](map:Paestum)",
           "La mozzarella di bufala",
-          "La strada della Costiera"
+          "La [strada della Costiera](map:Costiera+Amalfitana)"
         ]
       },
       "photo": "",
@@ -573,7 +581,8 @@
           "by": "Spritzience",
           "link": "https://spritzience.com/10-amalfi-coast-towns/"
         }
-      ]
+      ],
+      "mapQuery": "Costiera Amalfitana"
     },
     {
       "id": "roma",
@@ -602,13 +611,13 @@
           "My childhood neighborhood",
           "Friends in Rome",
           "Carbonara, cacio e pepe, amatriciana",
-          "On the coast road from Campania: Sperlonga, whitewashed lanes, beaches and Mediterranean views"
+          "On the coast road from Campania: [Sperlonga](map), whitewashed lanes, beaches and Mediterranean views"
         ],
         "it": [
           "Il quartiere della mia infanzia",
           "Gli amici di Roma",
           "Carbonara, cacio e pepe, amatriciana",
-          "Sulla litoranea dalla Campania: Sperlonga, vicoli bianchi, spiagge e vista sul Mediterraneo"
+          "Sulla litoranea dalla Campania: [Sperlonga](map), vicoli bianchi, spiagge e vista sul Mediterraneo"
         ]
       },
       "photo": "",
@@ -646,12 +655,12 @@
       },
       "explore": {
         "en": [
-          "Val d'Orcia",
-          "Siena"
+          "[Val d'Orcia](map)",
+          "[Siena](map)"
         ],
         "it": [
-          "La Val d'Orcia",
-          "Siena"
+          "La [Val d'Orcia](map)",
+          "[Siena](map)"
         ]
       },
       "photo": "",
@@ -703,9 +712,11 @@
             "it": "Festival del cioccolato a metà novembre (2026: 13–22 nov). Una breve deviazione verso est se le date del 2028 coincidono"
           },
           "by": "Spritzience",
-          "link": "https://spritzience.com/europes-most-fascinating-fall-festivals/"
+          "link": "https://spritzience.com/europes-most-fascinating-fall-festivals/",
+          "map": "Perugia"
         }
-      ]
+      ],
+      "mapQuery": "Val d'Orcia"
     },
     {
       "id": "liguria",
@@ -756,9 +767,11 @@
             "it": "Da ottobre a inizio dicembre: una deviazione tra i vigneti delle Langhe tornando verso Milano"
           },
           "by": "Spritzience",
-          "link": "https://spritzience.com/italy-wine-regions/"
+          "link": "https://spritzience.com/italy-wine-regions/",
+          "map": "Alba, Piemonte"
         }
-      ]
+      ],
+      "mapQuery": "Liguria"
     },
     {
       "id": "milano-end",
@@ -805,7 +818,8 @@
             "it": "Cucina tipica lombarda. I camerieri passano con i carrelli così scegli il piatto guardandolo, e con il “bis” o il “tris” assaggi due o tre primi al prezzo di uno"
           }
         }
-      ]
+      ],
+      "mapQuery": "Milano"
     }
   ]
 }
