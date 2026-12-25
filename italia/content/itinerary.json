@@ -797,7 +797,15 @@
         "en": "",
         "it": ""
       },
-      "suggestions": []
+      "suggestions": [
+        {
+          "name": "Ristorante Piatto d’Oro, Inveruno",
+          "note": {
+            "en": "Classic Lombard cooking. Waiters bring the dishes round on trolleys so you choose by sight, and a “bis” or “tris” lets you try two or three first courses for the price of one",
+            "it": "Cucina tipica lombarda. I camerieri passano con i carrelli così scegli il piatto guardandolo, e con il “bis” o il “tris” assaggi due o tre primi al prezzo di uno"
+          }
+        }
+      ]
     }
   ]
 }
